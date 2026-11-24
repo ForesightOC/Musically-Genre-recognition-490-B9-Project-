@@ -1,0 +1,62 @@
+{
+  "name": "cache_report",
+  "time": "2026-11-24 18:56:57",
+  "config": {
+    "sr": 22050,
+    "n_fft": 2048,
+    "hop": 512,
+    "n_mels": 128,
+    "frames": 1292,
+    "min_sec": 10.0,
+    "log": "ln(mel + 1e-6)",
+    "dtype": "float16"
+  },
+  "metrics": {
+    "n_clips": 8000,
+    "n_cached": 7994,
+    "n_failed": 6,
+    "n_decode_errors": 3,
+    "n_too_short": 3,
+    "failed_per_split": {
+      "training": 6
+    },
+    "failed_per_genre": {
+      "Hip-Hop": 3,
+      "Electronic": 1,
+      "Rock": 1,
+      "Experimental": 1
+    },
+    "cached_per_split": {
+      "training": 6394,
+      "validation": 800,
+      "test": 800
+    },
+    "failures": [
+      {
+        "track_id": 98565,
+        "reason": "too short: 1.6 s"
+      },
+      {
+        "track_id": 98567,
+        "reason": "too short: 0.5 s"
+      },
+      {
+        "track_id": 98569,
+        "reason": "too short: 1.5 s"
+      },
+      {
+        "track_id": 99134,
+        "reason": "decode error: NoBackendError"
+      },
+      {
+        "track_id": 108925,
+        "reason": "decode error: NoBackendError"
+      },
+      {
+        "track_id": 133297,
+        "reason": "decode error: NoBackendError"
+      }
+    ],
+    "minutes": 21.6
+  }
+}
