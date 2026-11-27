@@ -1,0 +1,282 @@
+{
+  "name": "level1_cnn_val",
+  "time": "2026-11-27 16:55:38",
+  "config": {
+    "task": "FMA-small genre classification",
+    "model": "Level 1: 4-block CNN on log-mel spectrograms (128 mels, 10 s crops)",
+    "cache": "/content/drive/MyDrive/fma_cache",
+    "meta": "/content/fma_metadata",
+    "name": "level1_cnn",
+    "epochs": 30,
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "seed": 0,
+    "test": false,
+    "crop_frames": 431,
+    "eval_crops": [
+      0,
+      430,
+      861
+    ],
+    "train_mean": -2.8232658338609578,
+    "train_std": 4.066136674978959,
+    "n_params": 98664,
+    "best_epoch": 25,
+    "n_train": 6394,
+    "n_val": 800,
+    "n_test": 800,
+    "gpu": "Tesla T4",
+    "chance_accuracy": 0.125,
+    "minutes": 6.0
+  },
+  "metrics": {
+    "accuracy": 0.59,
+    "macro_f1": 0.5695597739279862,
+    "confusion_matrix": [
+      [
+        53,
+        13,
+        1,
+        5,
+        10,
+        14,
+        3,
+        1
+      ],
+      [
+        7,
+        70,
+        5,
+        0,
+        7,
+        5,
+        1,
+        5
+      ],
+      [
+        0,
+        4,
+        82,
+        0,
+        4,
+        7,
+        2,
+        1
+      ],
+      [
+        16,
+        4,
+        0,
+        67,
+        0,
+        12,
+        1,
+        0
+      ],
+      [
+        5,
+        17,
+        14,
+        0,
+        42,
+        4,
+        15,
+        3
+      ],
+      [
+        3,
+        2,
+        1,
+        1,
+        7,
+        84,
+        1,
+        1
+      ],
+      [
+        15,
+        26,
+        12,
+        5,
+        4,
+        20,
+        8,
+        10
+      ],
+      [
+        1,
+        6,
+        7,
+        0,
+        1,
+        10,
+        9,
+        66
+      ]
+    ],
+    "labels": [
+      "Electronic",
+      "Experimental",
+      "Folk",
+      "Hip-Hop",
+      "Instrumental",
+      "International",
+      "Pop",
+      "Rock"
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.7184105142787878,
+        "val_accuracy": 0.36375
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.5146656797049305,
+        "val_accuracy": 0.39375
+      },
+      {
+        "epoch": 3,
+        "train_loss": 1.478490594591541,
+        "val_accuracy": 0.41125
+      },
+      {
+        "epoch": 4,
+        "train_loss": 1.4130986243961825,
+        "val_accuracy": 0.42375
+      },
+      {
+        "epoch": 5,
+        "train_loss": 1.3927971148886158,
+        "val_accuracy": 0.47625
+      },
+      {
+        "epoch": 6,
+        "train_loss": 1.3594065886346258,
+        "val_accuracy": 0.50625
+      },
+      {
+        "epoch": 7,
+        "train_loss": 1.3407686443898617,
+        "val_accuracy": 0.48375
+      },
+      {
+        "epoch": 8,
+        "train_loss": 1.3230253113110364,
+        "val_accuracy": 0.54875
+      },
+      {
+        "epoch": 9,
+        "train_loss": 1.322871521893687,
+        "val_accuracy": 0.51875
+      },
+      {
+        "epoch": 10,
+        "train_loss": 1.309652393894118,
+        "val_accuracy": 0.5
+      },
+      {
+        "epoch": 11,
+        "train_loss": 1.2844679778465675,
+        "val_accuracy": 0.48875
+      },
+      {
+        "epoch": 12,
+        "train_loss": 1.292487883515607,
+        "val_accuracy": 0.46875
+      },
+      {
+        "epoch": 13,
+        "train_loss": 1.2682142024268424,
+        "val_accuracy": 0.555
+      },
+      {
+        "epoch": 14,
+        "train_loss": 1.2657898544780455,
+        "val_accuracy": 0.42125
+      },
+      {
+        "epoch": 15,
+        "train_loss": 1.2560845868901458,
+        "val_accuracy": 0.56
+      },
+      {
+        "epoch": 16,
+        "train_loss": 1.246993509500818,
+        "val_accuracy": 0.45875
+      },
+      {
+        "epoch": 17,
+        "train_loss": 1.228735747507374,
+        "val_accuracy": 0.5675
+      },
+      {
+        "epoch": 18,
+        "train_loss": 1.2307707192116988,
+        "val_accuracy": 0.51625
+      },
+      {
+        "epoch": 19,
+        "train_loss": 1.2304414002493391,
+        "val_accuracy": 0.55125
+      },
+      {
+        "epoch": 20,
+        "train_loss": 1.2333613726396953,
+        "val_accuracy": 0.56375
+      },
+      {
+        "epoch": 21,
+        "train_loss": 1.2216306474009715,
+        "val_accuracy": 0.54875
+      },
+      {
+        "epoch": 22,
+        "train_loss": 1.2007270693070522,
+        "val_accuracy": 0.5375
+      },
+      {
+        "epoch": 23,
+        "train_loss": 1.204561937571243,
+        "val_accuracy": 0.53375
+      },
+      {
+        "epoch": 24,
+        "train_loss": 1.1991412374501234,
+        "val_accuracy": 0.57
+      },
+      {
+        "epoch": 25,
+        "train_loss": 1.186163091085313,
+        "val_accuracy": 0.59
+      },
+      {
+        "epoch": 26,
+        "train_loss": 1.1877661037340663,
+        "val_accuracy": 0.50625
+      },
+      {
+        "epoch": 27,
+        "train_loss": 1.1767576027930733,
+        "val_accuracy": 0.5625
+      },
+      {
+        "epoch": 28,
+        "train_loss": 1.1756674044200097,
+        "val_accuracy": 0.55
+      },
+      {
+        "epoch": 29,
+        "train_loss": 1.1724921250141969,
+        "val_accuracy": 0.53875
+      },
+      {
+        "epoch": 30,
+        "train_loss": 1.1638468576663354,
+        "val_accuracy": 0.47
+      }
+    ]
+  }
+}

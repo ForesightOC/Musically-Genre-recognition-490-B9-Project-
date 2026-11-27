@@ -11,7 +11,9 @@ scored on validation, and the epoch with the best validation accuracy is kept.
 Run on Colab (T4 GPU), from the repository folder:
     python level1_cnn.py --epochs 1 --name level1_smoke   # quick check that it runs
     python level1_cnn.py                                  # validation only
-    python level1_cnn.py --test                           # ONCE, after all choices are final
+    python level1_cnn.py --schedule cosine --epochs 60 --name level1_cnn_cosine
+Final setting, three seeds, test once per seed (only after all choices are made):
+    python level1_cnn.py <final options> --seed 0 --name level1_cnn_seed0 --test   (same for 1, 2)
 
 Writes results/<name>_val.json and results/<name>_val_predictions.csv
 (with --test, also results/<name>_test.json and results/<name>_test_predictions.csv).
@@ -37,6 +39,8 @@ p.add_argument("--batch", type=int, default=64)
 p.add_argument("--lr", type=float, default=1e-3)
 p.add_argument("--weight-decay", type=float, default=1e-4)
 p.add_argument("--dropout", type=float, default=0.3)
+p.add_argument("--schedule", choices=["constant", "cosine"], default="constant",
+               help="cosine: lower the learning rate smoothly to 0 by the last epoch")
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--test", action="store_true", help="also evaluate on test: do this only once")
 args = p.parse_args()
@@ -114,20 +118,22 @@ def train_batch(idx):
 
 @torch.no_grad()
 def predict(split_rows):
-    """Predicted class per track: average the scores of the three 10 s crops."""
+    """Scores per track (n, 8): the average of the scores of the three 10 s crops."""
     model.eval()
     out = []
     for i in range(0, len(split_rows), 64):
         idx = split_rows[i:i + 64]
         scores = sum(model(to_tensor(mels[idx, :, s:s + CROP])) for s in EVAL_STARTS)
-        out.append(scores.argmax(1).cpu().numpy())
-    return np.concatenate(out)
+        out.append(scores.cpu() / len(EVAL_STARTS))
+    return torch.cat(out)
 
 
 # --- train, keeping the epoch with the best validation accuracy ---
 opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
+scheduler = (torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
+             if args.schedule == "cosine" else None)
 loss_fn = nn.CrossEntropyLoss()
-y_va = y_all[rows["validation"]]
+y_va = torch.from_numpy(y_all[rows["validation"]])
 best_acc, best_epoch, best_state, history = -1.0, 0, None, []
 
 for epoch in range(1, args.epochs + 1):
@@ -141,10 +147,15 @@ for epoch in range(1, args.epochs + 1):
         loss.backward()
         opt.step()
         loss_sum += loss.item() * len(y)
-    val_acc = float((predict(rows["validation"]) == y_va).mean())
-    history.append({"epoch": epoch, "train_loss": loss_sum / len(order), "val_accuracy": val_acc})
-    print(f"epoch {epoch:2d}  train loss {loss_sum / len(order):.4f}  val acc {val_acc:.4f}  "
-          f"{(time.time() - start) / 60:.1f} min")
+    if scheduler is not None:
+        scheduler.step()  # one step per epoch
+    val_scores = predict(rows["validation"])
+    val_loss = loss_fn(val_scores, y_va).item()
+    val_acc = (val_scores.argmax(1) == y_va).float().mean().item()
+    history.append({"epoch": epoch, "train_loss": loss_sum / len(order),
+                    "val_loss": val_loss, "val_accuracy": val_acc})
+    print(f"epoch {epoch:2d}  train loss {loss_sum / len(order):.4f}  val loss {val_loss:.4f}  "
+          f"val acc {val_acc:.4f}  {(time.time() - start) / 60:.1f} min")
     if val_acc > best_acc:
         best_acc, best_epoch = val_acc, epoch
         best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
@@ -184,7 +195,7 @@ config = {
 def report(split, short):
     r = rows[split]
     true = np.array(labels)[y_all[r]]
-    pred = np.array(labels)[predict(r)]
+    pred = np.array(labels)[predict(r).argmax(1).numpy()]
     metrics = evaluate(true, pred)
     if split == "validation":
         metrics["history"] = history  # loss and accuracy per epoch, for the learning curve
