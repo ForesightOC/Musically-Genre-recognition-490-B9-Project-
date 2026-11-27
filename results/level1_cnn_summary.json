@@ -1,0 +1,50 @@
+{
+  "name": "level1_cnn_summary",
+  "time": "2026-11-27 20:35:34",
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "files": [
+      "results/level1_cnn_seed0_val.json",
+      "results/level1_cnn_seed1_val.json",
+      "results/level1_cnn_seed2_val.json",
+      "results/level1_cnn_seed0_test.json",
+      "results/level1_cnn_seed1_test.json",
+      "results/level1_cnn_seed2_test.json"
+    ],
+    "sd": "sample, ddof=1"
+  },
+  "metrics": {
+    "val_accuracy_mean": 0.6295833333333333,
+    "val_accuracy_sd": 0.010921118685067614,
+    "val_accuracy_per_seed": [
+      0.6175,
+      0.63875,
+      0.6325
+    ],
+    "val_macro_f1_mean": 0.6202753335683919,
+    "val_macro_f1_sd": 0.009429650309285215,
+    "val_macro_f1_per_seed": [
+      0.6094026105984169,
+      0.6262178831301226,
+      0.6252055069766361
+    ],
+    "test_accuracy_mean": 0.5445833333333333,
+    "test_accuracy_sd": 0.02359599189127957,
+    "test_accuracy_per_seed": [
+      0.51875,
+      0.55,
+      0.565
+    ],
+    "test_macro_f1_mean": 0.5461006617338521,
+    "test_macro_f1_sd": 0.021825318050376442,
+    "test_macro_f1_per_seed": [
+      0.5217354845238723,
+      0.5527066821607594,
+      0.5638598185169243
+    ]
+  }
+}

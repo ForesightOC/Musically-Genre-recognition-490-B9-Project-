@@ -4,6 +4,8 @@ CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
 **AI tool use:** I used Claude (Anthropic) to choose the dataset, to write the first version of `level0_fma.py`, and to draft parts of this README, which I edited. Claude Code (Claude Opus 5.5) in VS Code set up Git and GitHub, changed how `level0_fma.py` saves its results, wrote `data_check.py`, adapted `AGENTS.md`, filled in the README's data and Level 0 tables from the files in `results/`, and ran `level0_fma.py` and `data_check.py` to produce the committed results. Every number here comes from a file in `results/`. I can explain every line of the code.
 
+**AI tool use for the progress report:** Claude Code (Claude Opus 5.5) wrote `level1_cnn.py`, `level1_figure.py`, `level1_summary.py`, `level1_per_genre.py` and `level3_artists.py`, adapted `level1_cache_mels.py` from a script I supplied, added the Level 1 row to the results table, corrected two facts in sections 3 and 4 (the corrupted-audio check and librosa instead of torchaudio), and checked the numbers in section 7 against the files in `results/`. I ran the caching and all training runs on Colab, chose the settings on validation, and wrote section 7.
+
 ## 1. Task
 
 The input is a 30-second music clip, and the output is one of 8 top-level genres: Electronic, Experimental, Folk, Hip-Hop, Instrumental, International, Pop or Rock. The Level 0 baseline does not read the audio directly: its input is the 140 MFCC summary statistics that FMA provides for each track.
@@ -34,7 +36,7 @@ Output of `data_check.py` (saved in `results/data_check.json`):
 | Rock | 800 | 100 | 100 |
 | **Total** | 6,400 | 800 | 800 |
 
-Other checks from the same file: no track is missing its features, MFCC values or genre label, and no track is shorter than 30 seconds in the metadata. Albums do cross splits (58 train/validation, 49 train/test, 21 validation/test). Because no artist crosses splits, these must be albums with several artists, such as compilations. The metadata cannot show corrupted audio, so I will check the clips themselves when I build the log-mel spectrograms.
+Other checks from the same file: no track is missing its features, MFCC values or genre label, and no track is shorter than 30 seconds in the metadata. Albums do cross splits (58 train/validation, 49 train/test, 21 validation/test). Because no artist crosses splits, these must be albums with several artists, such as compilations. The metadata cannot show corrupted audio, so `level1_cache_mels.py` checks the clips themselves while it builds the log-mel spectrograms (`results/cache_report.json`): 6 of the 8,000 clips cannot be used, 3 because they cannot be decoded and 3 because they are shorter than 2 seconds. All 6 are in the training split, so Level 1 trains on 6,394 clips, and validation and test keep all 800 clips each.
 
 Three examples of each class are in [samples.md](samples.md). When I read them, I noticed that some artists dominate some genres. All three Instrumental samples are by Blue Dot Sessions, and two of the three Folk samples come from one James Beaudreau album. This could lead the model to learn an artist instead of a genre, which would not carry over to validation and test, where every artist is new. Some clips may also not sound like their label: one Hip-Hop sample is an a cappella (vocals only), and one Pop sample was recorded live on the radio and is titled "Interview". I will measure how many training clips the top artists contribute to each genre, and use it as evidence for my Level 3 question.
 
@@ -54,7 +56,7 @@ Three examples of each class are in [samples.md](samples.md). When I read them, 
 | 2 | Audio Spectrogram Transformer (AST), fine-tuned | 60–65% |
 | 3 | The question below | – |
 
-**Level 1:** a CNN I train myself on log-mel spectrograms (128 mel bins, 10-second crops, computed once with torchaudio and cached). I expect about 52–55% validation accuracy: a little better than Level 0, because the CNN sees how the sound changes over time instead of 140 summary numbers, but limited by the small training set (6,400 clips).
+**Level 1:** a CNN I train myself on log-mel spectrograms (128 mel bins, 10-second crops, computed once with librosa and cached). I expect about 52–55% validation accuracy: a little better than Level 0, because the CNN sees how the sound changes over time instead of 140 summary numbers, but limited by the small training set (6,400 clips).
 
 **Level 2:** the Audio Spectrogram Transformer (AST), `MIT/ast-finetuned-audioset-10-10-0.4593` from Hugging Face, pretrained on AudioSet and fine-tuned on my training split. I expect about 60–65% validation accuracy, because AudioSet pretraining already includes music and instruments. Published FMA-small results go much higher, but many use different splits, so I don't expect to match them.
 
@@ -82,11 +84,32 @@ The classes are balanced (100 clips per genre in validation and test), so accura
 | 11/27 – 12/1 | Evaluate AST once on test; finish the Level 3 comparison across all three levels; make the slides; presentation 12/1 |
 | 12/2 – 12/3 | Backup presentation date (12/3); start the IEEE final report |
 
+## 7. Progress report
+
+**(a) What I built.** The input is a 10-second crop of a log-mel spectrogram (1 × 128 mel bands × 431 frames), normalized with the mean and standard deviation of the training clips only. The CNN has four blocks, each with a 3×3 convolution, batch norm, ReLU and 2×2 max-pooling, with 16, 32, 64 and 128 channels. Global average pooling reduces the result to 128 numbers, followed by dropout 0.3 and a linear layer with 8 outputs, one per genre: 98,664 parameters in total. Training uses a new random crop of each clip every epoch. For evaluation, each 30-second clip is cut into three 10-second crops, and their scores are averaged. I used AdamW (learning rate 1e-3, weight decay 1e-4, batch 64) and tried two schedules on validation: a constant learning rate for 30 epochs (best epoch 25, 59.0% validation accuracy) and a cosine schedule from 1e-3 to 0 over 60 epochs (best epoch 42, 61.8%). I chose the cosine schedule and kept the epoch with the best validation accuracy in every run.
+
+**(b) How it compares.** Over three seeds, the CNN reaches 63.0 ± 1.1% accuracy on validation and 54.5 ± 2.4% on test (macro-F1 62.0 ± 0.9 and 54.6 ± 2.2), against 50.3% and 41.6% for Level 0 and 12.5% for guessing. That is above the 52–55% I expected in the proposal. The likely reason is the input: Level 0 sees 140 MFCC statistics averaged over the whole clip, while the CNN sees how the spectrogram changes over time and learns its own features from it. Random crops during training and averaging three crops at evaluation probably help too. I did not run experiments that separate these effects; the training setup (AdamW with a cosine schedule) mattered less, about 2.8 points between my two runs.
+
+Past the average (results/per_genre_recall.json): the CNN improves most on Experimental, Hip-Hop, Instrumental and International (16–28 points of recall on validation), genres with distinctive textures that summary statistics blur. Pop does not improve on validation (18% → 19%), where 41 of its 100 tracks are by one artist. Folk improves on test (18% → 40%) but stays far below Folk on validation (81%), because 91 of the 100 Folk test tracks are by one artist, Big Blood.
+
+![Level 1 learning curve, seed 0](figures/level1_cnn_seed0_curve.png)
+
+Training loss falls steadily from 1.72 to 1.03, while validation loss is noisy for the first 40 epochs and then levels off around 1.13–1.15 without rising, so the model does not clearly overfit; the kept epoch, 42, is on that plateau. The flattening coincides with the cosine schedule's learning rate getting small.
+
+**(c) What works, what doesn't.** Cosine schedule with 60 epochs improved validation accuracy from 59.0% to 61.8% and macro-F1 from 0.570 to 0.609 over the constant schedule with 30 epochs. I changed two things at once (the schedule and the number of epochs), so I can't say which caused the gain. The seed-to-seed standard deviation is 1.1 points (range 61.8–63.9), so a 2.8-point gap is probably more than seed noise, but the constant schedule ran with one seed only; I would need three seeds of it to be sure.
+
+Broken clips: 6 of the 8,000 clips could not be used (results/cache_report.json). Three could not be decoded, and three are under 2 seconds long. All six are in the training split, so Level 1 trains on 6,394 clips instead of 6,400, while validation and test are complete (800 each) and identical to the clips Level 0 was scored on.
+
+**(d) What I will change.** Level 2: fine-tune the Audio Spectrogram Transformer (MIT/ast-finetuned-audioset-10-10-0.4593) on the same split.
+
+Level 3, revised: Level 1 and the artist counts changed my question. In the test set, 91 of the 100 Folk tracks are by one artist, Big Blood, and in Level 0, Folk recall drops from 79% on validation to 18% on test. Folk loses 61 correct clips, the largest drop of any genre; overall, Level 0 gets 69 fewer clips right on test (402 vs 333). A better model did not close the gap: Level 1 loses 8.5 points from validation to test, Level 0 8.6, and Folk loses 41 correct clips on average over the seeds, the largest drop of any genre, while Level 1 gets 68 fewer clips right overall (504 vs 436); Experimental (−27) and International (−18) also drop. Other genres are also dominated by single artists in validation and test (68 of 100 Hip-Hop test tracks are by The Impossebulls, and 50 of 100 Instrumental test tracks are by Squire Tuck), while no training artist has more than 26% of its genre (results/level3_artists.json). My new question: how much of each model's validation–test gap comes from genres dominated by a single artist? Evidence: per-genre recall on validation and test for Levels 0, 1 and 2; accuracy recomputed with each artist weighted equally; and a bootstrap that resamples artists rather than clips, because clips by the same artist are not independent.
+
 ## Results
 
 | Level | Model | Validation accuracy | Test accuracy | Results file |
 |---|---|---:|---:|---|
 | 0 | Logistic regression on MFCC summary features | 0.5025 | 0.4163 | `results/level0_fma_val.json`, `results/level0_fma_test.json` |
+| 1 | CNN on log-mel spectrograms, cosine schedule, 60 epochs (3 seeds, mean ± sd) | 0.6296 ± 0.0109 | 0.5446 ± 0.0236 | `results/level1_cnn_seed{0,1,2}_{val,test}.json`, `results/level1_cnn_summary.json` |
 
 ## How to run
 

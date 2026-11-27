@@ -1,0 +1,801 @@
+track_id,artist,genre,predicted
+182,Ariel Pink's Haunted Graffiti,Rock,Rock
+704,Fósforo,International,Hip-Hop
+705,Fósforo,International,International
+706,Fósforo,International,International
+707,Fósforo,International,Electronic
+708,Fósforo,International,Electronic
+709,Fósforo,International,International
+890,Ilyas Ahmed,Folk,Instrumental
+892,Ilyas Ahmed,Folk,Folk
+1066,Lucky Dragons,Experimental,Instrumental
+1069,Lucky Dragons,Experimental,Pop
+1073,Lucky Dragons,Experimental,Experimental
+1075,Lucky Dragons,Experimental,Experimental
+1249,Nautical Almanac,Experimental,Experimental
+1259,Nautical Almanac,Experimental,International
+3624,Fallen Leaves,Rock,International
+4108,Psychedelic Horseshit,Rock,Rock
+7373,Lucky Dragons,Experimental,Experimental
+7374,Lucky Dragons,Experimental,Experimental
+7375,Lucky Dragons,Experimental,Electronic
+7376,Lucky Dragons,Experimental,Experimental
+7377,Lucky Dragons,Experimental,Electronic
+7378,Lucky Dragons,Experimental,Experimental
+7379,Lucky Dragons,Experimental,Hip-Hop
+7381,Lucky Dragons,Experimental,Experimental
+7383,Lucky Dragons,Experimental,Electronic
+7385,Lucky Dragons,Experimental,Electronic
+7386,Lucky Dragons,Experimental,Experimental
+7388,Lucky Dragons,Experimental,Instrumental
+7391,Lucky Dragons,Experimental,Electronic
+7393,Lucky Dragons,Experimental,Experimental
+9155,Peeled Hearts Paste,Experimental,Experimental
+10250,JayDee,Instrumental,Instrumental
+10381,Big Blood,Folk,Instrumental
+10382,Big Blood,Folk,International
+10383,Big Blood,Folk,Folk
+10384,Big Blood,Folk,Experimental
+10385,Big Blood,Folk,Instrumental
+10386,Big Blood,Folk,Pop
+10387,Big Blood,Folk,International
+10388,Big Blood,Folk,Folk
+10389,Big Blood,Folk,International
+10438,Big Blood,Folk,Electronic
+10439,Big Blood,Folk,Folk
+10440,Big Blood,Folk,Experimental
+10441,Big Blood,Folk,Folk
+10442,Big Blood,Folk,Experimental
+10443,Big Blood,Folk,Folk
+10444,Big Blood,Folk,Folk
+10447,Big Blood,Folk,Experimental
+10480,Big Blood,Folk,Folk
+10481,Big Blood,Folk,Rock
+10485,Big Blood,Folk,Experimental
+10678,Big Blood,Folk,International
+10679,Big Blood,Folk,Folk
+10682,Big Blood,Folk,Folk
+10684,Big Blood,Folk,Experimental
+10992,Big Blood,Folk,Folk
+10993,Big Blood,Folk,Folk
+11019,Lucky Dragons,Experimental,Pop
+11020,Lucky Dragons,Experimental,Experimental
+11059,Big Blood,Folk,Experimental
+11200,March Rosetta,Pop,Pop
+11204,Audible Intelligence,Hip-Hop,Hip-Hop
+11503,Big Blood,Folk,Folk
+11504,Big Blood,Folk,Folk
+11505,Big Blood,Folk,International
+11508,Big Blood,Folk,Folk
+12045,Big Blood,Folk,Pop
+12046,Big Blood,Folk,Folk
+12047,Big Blood,Folk,International
+12048,Big Blood,Folk,Folk
+12049,Big Blood,Folk,Instrumental
+12050,Big Blood,Folk,Pop
+12051,Big Blood,Folk,Experimental
+12052,Big Blood,Folk,Folk
+12053,Big Blood,Folk,Folk
+12058,Big Blood,Folk,Pop
+12059,Big Blood,Folk,Folk
+12060,Big Blood,Folk,Pop
+12061,Big Blood,Folk,Experimental
+12062,Big Blood,Folk,Pop
+12064,Big Blood,Folk,Folk
+12065,Big Blood,Folk,Folk
+12066,Big Blood,Folk,Folk
+12067,Big Blood,Folk,Experimental
+12179,Garmisch,Pop,Instrumental
+12387,Norton,Pop,Pop
+12390,Pipo Pegoraro,Pop,Pop
+12481,Big Blood,Folk,Experimental
+12482,Big Blood,Folk,Folk
+12484,Big Blood,Folk,Folk
+12485,Big Blood,Folk,Folk
+12486,Big Blood,Folk,Folk
+12487,Big Blood,Folk,Folk
+12488,Big Blood,Folk,Folk
+12489,Big Blood,Folk,Folk
+12490,Big Blood,Folk,Experimental
+12508,Big Blood,Folk,Folk
+12513,Big Blood,Folk,Experimental
+12514,Big Blood,Folk,International
+12518,Pipo Pegoraro,Pop,Hip-Hop
+12521,Brad Sucks,Rock,Pop
+12690,Bo Marley + Disrupt + Volfoniq,International,Electronic
+12691,Bo Marley + Disrupt + Volfoniq,International,Electronic
+12692,Bo Marley + Disrupt + Volfoniq,International,Electronic
+13328,Morad Stars,Pop,Pop
+13578,Big City Orchestra,Experimental,Experimental
+13666,M.A.Z.C.A.,Rock,Rock
+13706,Goto80,Electronic,Electronic
+13707,Goto80,Electronic,International
+13708,Goto80,Electronic,Electronic
+13709,Goto80,Electronic,Electronic
+13710,Goto80,Electronic,Electronic
+13711,Goto80,Electronic,Electronic
+14601,Brahim Fribgane,International,International
+14602,Brahim Fribgane,International,Folk
+14603,Brahim Fribgane,International,International
+14604,Brahim Fribgane,International,Folk
+14653,Brad Sucks,Rock,Folk
+14663,Coleco Music,Pop,Electronic
+14690,Lucky Dragons,Experimental,Electronic
+14733,Throwing Muses,Rock,Rock
+14734,Throwing Muses,Rock,Pop
+14735,Throwing Muses,Rock,Pop
+14736,Throwing Muses,Rock,Rock
+14737,Throwing Muses,Rock,Rock
+14738,Throwing Muses,Rock,Pop
+14739,Throwing Muses,Rock,Rock
+14740,Throwing Muses,Rock,Rock
+14741,Throwing Muses,Rock,Pop
+14742,Throwing Muses,Rock,Rock
+14743,Throwing Muses,Rock,Rock
+14744,Throwing Muses,Rock,Rock
+14745,Throwing Muses,Rock,Rock
+15094,guitarrorisms,Experimental,Experimental
+16337,Twizzle,Pop,Experimental
+16338,Twizzle,Pop,Pop
+16339,Twizzle,Pop,International
+16340,Twizzle,Pop,International
+16994,Tusk Lord,Rock,Folk
+16995,Tusk Lord,Rock,Folk
+16997,Tusk Lord,Rock,Experimental
+18112,Sikhara,Experimental,Electronic
+18350,Josh Mease,Folk,Folk
+19439,Sleaze,Hip-Hop,Experimental
+19685,Paik,Rock,Rock
+20296,Sikhara,Experimental,International
+20667,Vim,Electronic,Electronic
+21995,Katapulto,Pop,Electronic
+21996,Katapulto,Pop,Electronic
+21997,Katapulto,Pop,Electronic
+21998,Katapulto,Pop,Electronic
+21999,Katapulto,Pop,Hip-Hop
+22000,Katapulto,Pop,Electronic
+22001,Katapulto,Pop,Pop
+23010,Monopole,Electronic,Electronic
+23041,Stromble Fix,Rock,Rock
+23063,adcBicycle,Experimental,Pop
+23862,Goto80,Electronic,Electronic
+25055,Ghosts and Strings,Pop,Folk
+26859,"I, Cactus",Electronic,Instrumental
+26861,"I, Cactus",Electronic,Electronic
+26902,Goto80,Electronic,Electronic
+26904,Goto80,Electronic,Electronic
+26905,Goto80,Electronic,Electronic
+26906,Goto80,Electronic,Electronic
+28070,Bare Wires,Rock,Rock
+28072,Bare Wires,Rock,Rock
+28179,I.D. & Baobinga,Electronic,Electronic
+28266,Lame Drivers,Rock,Rock
+28692,The Black Bug,Rock,Experimental
+28802,Grave Babies,Pop,Pop
+29351,danzante de tijeras,International,International
+30316,Wm. Burke's Hideous Truth,Experimental,Instrumental
+32435,Go Gadget,Electronic,Instrumental
+33992,The Pleasure Kills,Rock,Rock
+35182,Garmisch,Pop,Electronic
+35184,Garmisch,Pop,Hip-Hop
+35198,Olelé Brut,Experimental,Experimental
+35199,Olelé Brut,Experimental,Pop
+35204,Olelé Brut,Experimental,Experimental
+35544,Garmisch,Pop,Pop
+35545,Garmisch,Pop,Pop
+35549,Garmisch,Pop,International
+35550,Garmisch,Pop,Electronic
+35569,Ion (Romania),Electronic,Electronic
+35608,Stan,Pop,Folk
+36096,Exteenager,Electronic,Electronic
+36097,Exteenager,Electronic,Electronic
+36099,Exteenager,Electronic,Electronic
+36302,Asthmatic Astronaut,Hip-Hop,Pop
+36799,Rully Shabara & Wukir,Experimental,Folk
+36959,Garmisch,Pop,Pop
+36961,Garmisch,Pop,Experimental
+36965,Garmisch,Pop,Hip-Hop
+36966,Garmisch,Pop,Electronic
+36998,Exteenager,Electronic,Electronic
+38775,Sláinte,International,Folk
+38776,Sláinte,International,International
+38777,Sláinte,International,Folk
+38778,Sláinte,International,Folk
+38779,Sláinte,International,Folk
+38780,Sláinte,International,International
+38781,Sláinte,International,International
+38782,Sláinte,International,Folk
+38783,Sláinte,International,International
+38784,Sláinte,International,International
+38785,Sláinte,International,Folk
+38817,Sláinte,International,International
+38818,Sláinte,International,International
+38819,Sláinte,International,Folk
+38820,Sláinte,International,Folk
+38821,Sláinte,International,International
+38822,Sláinte,International,Folk
+38823,Sláinte,International,International
+38824,Sláinte,International,Folk
+38825,Sláinte,International,International
+38826,Sláinte,International,Folk
+38827,Sláinte,International,International
+38828,Sláinte,International,International
+38829,Sláinte,International,Instrumental
+38830,Sláinte,International,International
+38833,Sláinte,International,Folk
+38834,Sláinte,International,Folk
+39316,John Badger & The Moustache Riders of Doom,Experimental,Experimental
+39317,John Badger & The Moustache Riders of Doom,Experimental,Experimental
+39318,John Badger & The Moustache Riders of Doom,Experimental,Experimental
+39605,UltraCat,Electronic,Electronic
+39607,UltraCat,Electronic,Electronic
+40229,Big Blood,Folk,Folk
+40230,Big Blood,Folk,Experimental
+40231,Big Blood,Folk,Folk
+40232,Big Blood,Folk,Experimental
+40233,Big Blood,Folk,Pop
+40234,Big Blood,Folk,International
+40235,Big Blood,Folk,Experimental
+40236,Big Blood,Folk,Experimental
+40237,Big Blood,Folk,Hip-Hop
+40238,Big Blood,Folk,Instrumental
+40239,Big Blood,Folk,Pop
+40240,Big Blood,Folk,Pop
+40241,Big Blood,Folk,Pop
+40242,Big Blood,Folk,Pop
+40243,Big Blood,Folk,Folk
+40244,Big Blood,Folk,Pop
+40245,Big Blood,Folk,Pop
+40844,Raw Stiles,Electronic,Electronic
+40845,Raw Stiles,Electronic,Hip-Hop
+41019,Bankil,International,International
+41310,Funny Cry Happy,Folk,Instrumental
+42018,Electronischebasisgeluide,Electronic,Electronic
+42040,Coolzey,Hip-Hop,Hip-Hop
+42129,Colin Shaddick & Roger Nicholls,Experimental,Folk
+42135,Colin Shaddick & Roger Nicholls,Experimental,Folk
+42138,Colin Shaddick & Roger Nicholls,Experimental,Experimental
+42139,Colin Shaddick & Roger Nicholls,Experimental,Hip-Hop
+42141,Colin Shaddick & Roger Nicholls,Experimental,Electronic
+42146,Colin Shaddick & Roger Nicholls,Experimental,Folk
+42372,Broke For Free,Electronic,Electronic
+42373,Broke For Free,Electronic,Electronic
+42374,Broke For Free,Electronic,Electronic
+42375,Broke For Free,Electronic,Electronic
+42376,Broke For Free,Electronic,Electronic
+42377,Broke For Free,Electronic,Electronic
+42463,Yves Rakotomalala,Folk,Folk
+43516,Eastern Watershed Klezmer Quartet,International,International
+43517,Eastern Watershed Klezmer Quartet,International,International
+43518,Eastern Watershed Klezmer Quartet,International,International
+43519,Eastern Watershed Klezmer Quartet,International,International
+43520,Eastern Watershed Klezmer Quartet,International,International
+43521,Eastern Watershed Klezmer Quartet,International,International
+43765,Ansambl Mastika,International,International
+43766,Ansambl Mastika,International,International
+43767,Ansambl Mastika,International,International
+43768,Ansambl Mastika,International,International
+43859,Katrah-Quey ft. dj Alekzander,Hip-Hop,Hip-Hop
+44777,Least Carpet,Folk,Folk
+44800,Aleksi Eeben,Experimental,Electronic
+45149,Nisiru,Electronic,Electronic
+45152,DrGy,Electronic,Electronic
+45934,Rune Martinsen,Experimental,Experimental
+46717,Eva-Maria Houben,Experimental,Instrumental
+46718,Eva-Maria Houben,Experimental,Instrumental
+46720,Eva-Maria Houben,Experimental,Instrumental
+47471,Elks,Rock,Rock
+47526,Bare Wires,Rock,Rock
+47628,Clever Elsa,Folk,Folk
+48293,Goto80,Electronic,Electronic
+48990,Les Baudouins Morts,Rock,Folk
+48999,The Great Wilderness,Rock,Rock
+49477,Garmisch,Pop,Hip-Hop
+50752,Metalmorphosis,Rock,Rock
+50753,Metalmorphosis,Rock,Electronic
+50754,Metalmorphosis,Rock,Experimental
+51260,Les Filles et les Garçons,Pop,Electronic
+51272,Work Drugs,Pop,Pop
+51301,John Badger & The Moustache Riders of Doom,Experimental,Electronic
+51305,John Badger & The Moustache Riders of Doom,Experimental,Experimental
+53228,Fruit Flesh,Pop,Experimental
+53229,Fruit Flesh,Pop,Experimental
+53586,Big Blood,Folk,Folk
+53587,Big Blood,Folk,Experimental
+53588,Big Blood,Folk,Experimental
+53589,Big Blood,Folk,Experimental
+54703,Bird of Youth,Folk,Folk
+56523,Kevin Bryce,Electronic,Instrumental
+56895,Lame Drivers,Pop,Pop
+56929,Jack Ruby,Rock,Rock
+57271,Sol Rezza,Experimental,Experimental
+57272,Sol Rezza,Experimental,Experimental
+57273,Sol Rezza,Experimental,Experimental
+57274,Sol Rezza,Experimental,Instrumental
+57540,Ralp,Electronic,Electronic
+59562,Handgrenades,Rock,Rock
+59581,Circus Marcus,International,Folk
+59695,Judith Cohen,International,International
+60476,Mokhov,Hip-Hop,Electronic
+60533,Rakiya,International,International
+60534,Rakiya,International,International
+60535,Rakiya,International,International
+60536,Rakiya,International,International
+60537,Rakiya,International,International
+60871,Eastern Watershed Klezmer Quartet,International,International
+60872,Eastern Watershed Klezmer Quartet,International,International
+60873,Eastern Watershed Klezmer Quartet,International,International
+60874,Eastern Watershed Klezmer Quartet,International,International
+60875,Eastern Watershed Klezmer Quartet,International,International
+61820,Ed Saad,Rock,International
+61821,Ed Saad,Rock,Hip-Hop
+63064,Koona,Electronic,Electronic
+63065,Koona,Electronic,Electronic
+63149,Lucky Dragons,Experimental,Instrumental
+63159,Lucky Dragons,Experimental,Electronic
+63161,Lucky Dragons,Experimental,Instrumental
+63250,Big Blood,Folk,Rock
+63251,Big Blood,Folk,Experimental
+63252,Big Blood,Folk,Experimental
+63253,Big Blood,Folk,Pop
+63255,Big Blood,Folk,Experimental
+63257,Big Blood,Folk,Pop
+63258,Big Blood,Folk,Experimental
+63456,Big Blood,Folk,Experimental
+63457,Big Blood,Folk,Pop
+64618,Indian Wells,Electronic,Electronic
+65265,Susan Alcorn,Experimental,Rock
+65777,Adubter,Electronic,Hip-Hop
+65779,Adubter,Electronic,Hip-Hop
+65780,Adubter,Electronic,Electronic
+66534,Waylon Thornton,Rock,Pop
+66535,Waylon Thornton,Rock,Pop
+66536,Waylon Thornton,Rock,Pop
+66537,Waylon Thornton,Rock,International
+66538,Waylon Thornton,Rock,International
+66539,Waylon Thornton,Rock,Folk
+66717,Young Love,Rock,Pop
+67330,Drama for Yamaha,Pop,Folk
+67331,Drama for Yamaha,Pop,Pop
+67332,Drama for Yamaha,Pop,Experimental
+67333,Drama for Yamaha,Pop,Experimental
+67334,Drama for Yamaha,Pop,Pop
+67336,Drama for Yamaha,Pop,Rock
+67365,Saitto Elettrico Goodsound,Pop,Experimental
+67457,Big City Orchestra,Experimental,Instrumental
+68404,LAZY,Rock,Rock
+68536,andybrannan,Experimental,Experimental
+68537,andybrannan,Experimental,Experimental
+68551,gelo-papas,Experimental,Experimental
+68582,Indian Wells,Electronic,Electronic
+68587,Indian Wells,Electronic,Electronic
+68891,Broke For Free,Electronic,Hip-Hop
+68892,Broke For Free,Electronic,Electronic
+68893,Broke For Free,Electronic,Electronic
+68894,Broke For Free,Electronic,Electronic
+68895,Broke For Free,Electronic,Electronic
+68896,Broke For Free,Electronic,Electronic
+68897,Broke For Free,Electronic,Instrumental
+68898,Broke For Free,Electronic,Electronic
+68899,Broke For Free,Electronic,Electronic
+69221,Max Grin,Electronic,Electronic
+69222,Max Grin,Electronic,Electronic
+69223,Max Grin,Electronic,Electronic
+69303,Diamond Terrifier,Experimental,Experimental
+71371,Black Bones,Rock,Rock
+71372,Black Bones,Rock,Rock
+71420,Kurobear,Electronic,Instrumental
+71503,ui,Electronic,Electronic
+71711,Bad Party,Rock,Hip-Hop
+73494,Echo Beach,Experimental,Electronic
+73519,Hounds Of Hate,Rock,Rock
+73520,Hounds Of Hate,Rock,Rock
+73521,Hounds Of Hate,Rock,Rock
+73522,Hounds Of Hate,Rock,Rock
+73776,StrangeZero,International,Electronic
+73777,Melodiesinfonie,International,Hip-Hop
+73779,Mezonom,International,Electronic
+74002,Mystery Pills,Pop,Pop
+74374,Roslyn,Experimental,Folk
+74393,Rue Royale,Experimental,Folk
+76128,Broke For Free,Pop,Hip-Hop
+76129,Broke For Free,Pop,International
+76130,Broke For Free,Pop,Electronic
+76131,Broke For Free,Pop,Hip-Hop
+76363,Circus Marcus,Instrumental,Experimental
+81071,Nick Kuepfer,Experimental,Experimental
+82462,Throwing Muses,Rock,International
+82464,Throwing Muses,Rock,International
+82778,The Impossebulls,Hip-Hop,Hip-Hop
+82780,The Impossebulls,Hip-Hop,Hip-Hop
+83898,Rod Rivers and the Big Action Sound,Experimental,Experimental
+83906,Rod Rivers and the Big Action Sound,Experimental,Experimental
+84057,Sydney Beveridge,Experimental,Experimental
+84091,Émilie Simon,Electronic,Electronic
+84152,Sikhara,Experimental,Pop
+84736,Circus Marcus,Instrumental,Instrumental
+84777,Howse,Electronic,Electronic
+85307,Garmisch,Pop,Pop
+85308,Garmisch,Pop,Pop
+85309,Garmisch,Pop,Hip-Hop
+85310,Garmisch,Pop,Hip-Hop
+85311,Garmisch,Pop,Hip-Hop
+85592,Garmisch,Pop,Pop
+85593,Garmisch,Pop,Hip-Hop
+85594,Garmisch,Pop,Electronic
+85595,Garmisch,Pop,Hip-Hop
+85596,Garmisch,Pop,Pop
+85598,Garmisch,Pop,Hip-Hop
+85599,Garmisch,Pop,Pop
+85600,Garmisch,Pop,Electronic
+86037,Teatro Grotesco,Instrumental,Rock
+86038,Teatro Grotesco,Instrumental,Experimental
+86039,Teatro Grotesco,Instrumental,Experimental
+86040,Teatro Grotesco,Instrumental,Experimental
+86116,Garmisch,Pop,Hip-Hop
+86117,Garmisch,Pop,Pop
+86118,Garmisch,Pop,Hip-Hop
+86119,Garmisch,Pop,Hip-Hop
+86256,echosonic,Experimental,Instrumental
+86415,The Impossebulls,Hip-Hop,Hip-Hop
+86416,The Impossebulls,Hip-Hop,Electronic
+86634,David Blair,Pop,International
+86788,Die Leere im Kern Deiner Hoffnung,Rock,Rock
+87069,Waste Disposal Machine,Electronic,Electronic
+89445,Shad + Skratch Bastid,Hip-Hop,Hip-Hop
+90526,Rod Hamilton,Instrumental,International
+90527,Rod Hamilton,Instrumental,Instrumental
+90529,Rod Hamilton,Instrumental,Instrumental
+90530,Rod Hamilton,Instrumental,International
+90616,Rod Hamilton,Instrumental,Folk
+90617,Rod Hamilton,Instrumental,Instrumental
+90618,Rod Hamilton,Instrumental,International
+91468,Mystery Pills,Pop,Pop
+91471,Mystery Pills,Pop,Pop
+92366,Out Of Orion (Ox3),Electronic,Experimental
+93518,Moon Veil,Electronic,Folk
+93519,Moon Veil,Electronic,Instrumental
+93520,Moon Veil,Electronic,Folk
+93521,Moon Veil,Electronic,Folk
+93522,Moon Veil,Electronic,Instrumental
+93523,Moon Veil,Electronic,Folk
+94093,Westy Reflector,Rock,Rock
+94099,Westy Reflector,Rock,Rock
+94101,Westy Reflector,Rock,Instrumental
+94102,Westy Reflector,Rock,Folk
+94803,Goto80,Electronic,Electronic
+95486,Ventolyn & Becotyde,Pop,Electronic
+95535,Westy Reflector,Rock,Rock
+97286,Чокнутый Пропеллер,Rock,Rock
+98077,Чокнутый Пропеллер,Rock,Pop
+98298,Rakiya,International,International
+98299,Rakiya,International,Folk
+98300,Rakiya,International,International
+98301,Rakiya,International,Folk
+98302,Rakiya,International,International
+98346,Ornamatik,International,International
+98348,Ornamatik,International,International
+98349,Ornamatik,International,International
+99093,The Impossebulls,Hip-Hop,Hip-Hop
+99095,The Impossebulls,Hip-Hop,Hip-Hop
+99096,The Impossebulls,Hip-Hop,Hip-Hop
+101951,Nancy,Rock,Rock
+103518,Novi Split,Instrumental,Pop
+103519,Novi Split,Instrumental,Folk
+103520,Novi Split,Instrumental,Folk
+103521,Novi Split,Instrumental,Pop
+103522,Novi Split,Instrumental,Pop
+103523,Novi Split,Instrumental,Folk
+104434,Farthest South,Experimental,Instrumental
+105141,Waste Disposal Machine,Rock,Electronic
+105144,Waste Disposal Machine,Rock,Electronic
+106629,Phelios,Instrumental,Electronic
+106872,Westy Reflector,Rock,Pop
+106876,Westy Reflector,Rock,Rock
+106877,Westy Reflector,Rock,Folk
+108456,Miracles of Modern Science,Pop,Folk
+108457,Miracles of Modern Science,Pop,Pop
+108459,Miracles of Modern Science,Pop,Pop
+108460,Miracles of Modern Science,Pop,Pop
+108461,Miracles of Modern Science,Pop,Rock
+108493,Sun Sunych ft. DanBrown,Hip-Hop,Hip-Hop
+108495,Sun Sunych ft. DanBrown,Hip-Hop,Hip-Hop
+108524,Ghost By Nature,Electronic,Electronic
+108525,Ghost By Nature,Electronic,Electronic
+108526,Ghost By Nature,Electronic,Electronic
+108527,Ghost By Nature,Electronic,Electronic
+108528,Ghost By Nature,Electronic,Electronic
+108529,Ghost By Nature,Electronic,Electronic
+108530,Ghost By Nature,Electronic,Electronic
+108531,Ghost By Nature,Electronic,Electronic
+108532,Ghost By Nature,Electronic,Hip-Hop
+108533,Ghost By Nature,Electronic,Electronic
+108842,The Impossebulls,Hip-Hop,Hip-Hop
+108843,The Impossebulls,Hip-Hop,Hip-Hop
+108845,The Impossebulls,Hip-Hop,Hip-Hop
+108846,The Impossebulls,Hip-Hop,Hip-Hop
+108847,The Impossebulls,Hip-Hop,Hip-Hop
+110070,The Impossebulls,Hip-Hop,Hip-Hop
+110082,The Impossebulls,Hip-Hop,Hip-Hop
+110084,The Impossebulls,Hip-Hop,Hip-Hop
+110085,The Impossebulls,Hip-Hop,Hip-Hop
+110086,The Impossebulls,Hip-Hop,Hip-Hop
+110204,Circus Marcus,Experimental,Instrumental
+110205,Circus Marcus,Experimental,Electronic
+110206,Circus Marcus,Experimental,Instrumental
+110207,Circus Marcus,Experimental,Instrumental
+110208,Circus Marcus,Experimental,Instrumental
+110209,Circus Marcus,Experimental,Experimental
+110743,The Impossebulls,Hip-Hop,Instrumental
+110744,The Impossebulls,Hip-Hop,Hip-Hop
+110756,The Impossebulls,Hip-Hop,Hip-Hop
+110764,The Impossebulls,Hip-Hop,Hip-Hop
+110765,The Impossebulls,Hip-Hop,Hip-Hop
+110768,The Impossebulls,Hip-Hop,Hip-Hop
+110771,The Impossebulls,Hip-Hop,Hip-Hop
+110772,The Impossebulls,Hip-Hop,Hip-Hop
+110774,The Impossebulls,Hip-Hop,Hip-Hop
+110775,The Impossebulls,Hip-Hop,Hip-Hop
+110776,The Impossebulls,Hip-Hop,Hip-Hop
+110777,The Impossebulls,Hip-Hop,Hip-Hop
+110778,The Impossebulls,Hip-Hop,Hip-Hop
+110779,The Impossebulls,Hip-Hop,Hip-Hop
+111146,Rod Hamilton,Instrumental,Experimental
+111147,Rod Hamilton,Instrumental,Instrumental
+111148,Rod Hamilton,Instrumental,Instrumental
+111149,Rod Hamilton,Instrumental,Instrumental
+111150,Rod Hamilton,Instrumental,Instrumental
+111151,Rod Hamilton,Instrumental,Instrumental
+111153,Rod Hamilton,Instrumental,Instrumental
+111154,Rod Hamilton,Instrumental,Instrumental
+111216,Minicomponente,Experimental,Hip-Hop
+111934,Ebsa,Hip-Hop,Pop
+111935,Ebsa,Hip-Hop,Hip-Hop
+111936,Ebsa,Hip-Hop,Hip-Hop
+111937,Ebsa,Hip-Hop,Hip-Hop
+111938,Ebsa,Hip-Hop,Hip-Hop
+111994,Serakhe0n,Instrumental,Experimental
+112000,Serakhe0n,Instrumental,Experimental
+112001,Serakhe0n,Instrumental,Experimental
+112468,The Impossebulls,Hip-Hop,Hip-Hop
+112481,The Impossebulls,Hip-Hop,Hip-Hop
+112483,The Impossebulls,Hip-Hop,Electronic
+112484,The Impossebulls,Hip-Hop,Hip-Hop
+112485,The Impossebulls,Hip-Hop,Hip-Hop
+112486,The Impossebulls,Hip-Hop,Hip-Hop
+112487,The Impossebulls,Hip-Hop,Hip-Hop
+112488,The Impossebulls,Hip-Hop,Hip-Hop
+112790,Pyrn,Experimental,Pop
+113262,Cartas a Felice,International,Folk
+113273,Ortalio,International,Hip-Hop
+113274,Rey Nocivo.,International,Rock
+113275,iNCH.,International,Folk
+113279,Celestial Aeon Project,International,Instrumental
+114212,Squire Tuck,Instrumental,Instrumental
+114222,Squire Tuck,Instrumental,Pop
+114223,Squire Tuck,Instrumental,Instrumental
+114974,last king of poland,Experimental,Folk
+114976,last king of poland,Experimental,Experimental
+115002,Squire Tuck,Instrumental,Rock
+115011,Squire Tuck,Instrumental,Experimental
+115176,Squire Tuck,Instrumental,Electronic
+115288,Squire Tuck,Instrumental,Instrumental
+115289,Squire Tuck,Instrumental,Instrumental
+115290,Squire Tuck,Instrumental,Instrumental
+115292,Squire Tuck,Instrumental,Pop
+115293,Squire Tuck,Instrumental,Rock
+115294,Squire Tuck,Instrumental,Instrumental
+115926,Nestor +3,Folk,Folk
+116175,Squire Tuck,Instrumental,Folk
+116176,Squire Tuck,Instrumental,Folk
+116177,Squire Tuck,Instrumental,Folk
+116388,Asthmatic Astronaut,Hip-Hop,Pop
+116389,Asthmatic Astronaut,Hip-Hop,Experimental
+116390,Asthmatic Astronaut,Hip-Hop,Pop
+116407,Asthmatic Astronaut,Hip-Hop,Instrumental
+116526,Squire Tuck,Instrumental,Experimental
+116527,Squire Tuck,Instrumental,Folk
+116528,Squire Tuck,Instrumental,Folk
+117251,Squire Tuck,Instrumental,Instrumental
+117252,Squire Tuck,Instrumental,Instrumental
+117253,Squire Tuck,Instrumental,Instrumental
+117626,Ulrike Mod,Instrumental,Instrumental
+117883,Connections,Rock,Rock
+117884,Connections,Rock,Rock
+117885,Connections,Rock,Rock
+117886,Connections,Rock,Rock
+117887,Connections,Rock,Rock
+117943,Arrogalla,International,Hip-Hop
+117961,Anal Sadist,Experimental,Experimental
+118505,Josh Tillinghast,Experimental,Folk
+119584,Pee-Bug,Pop,Hip-Hop
+119592,Pee-Bug,Pop,Folk
+119828,Squire Tuck,Instrumental,Instrumental
+119830,Squire Tuck,Instrumental,Instrumental
+119831,Squire Tuck,Instrumental,Instrumental
+120206,Very Proper Dragonflies,Pop,Pop
+121415,Dead End Canada,Rock,Rock
+121595,Phatte Harry,Electronic,Electronic
+121913,Negritage,International,International
+121915,Negritage,International,Electronic
+121922,Negritage,International,Pop
+121926,Negritage,International,Pop
+121929,Negritage,International,Pop
+121930,Negritage,International,Pop
+121998,Beauty School,Experimental,Experimental
+122106,Electroblurgen,Experimental,Instrumental
+122107,Electroblurgen,Experimental,Pop
+122143,Anthony Donovan & Jaan Patterson,Experimental,Experimental
+122155,John Hyatt & Jaan Patterson,Experimental,Experimental
+122168,Jeremy Gluck & Jaan Patterson,Experimental,Experimental
+122510,Squire Tuck,Instrumental,Instrumental
+122511,Squire Tuck,Instrumental,Folk
+124184,Bloodgod,Rock,Electronic
+124185,Bloodgod,Rock,Rock
+124186,Bloodgod,Rock,Rock
+124391,Radius System,Rock,Rock
+124392,Radius System,Rock,Rock
+124393,Radius System,Rock,Instrumental
+124394,Radius System,Rock,Rock
+126240,Squire Tuck,Instrumental,Instrumental
+126241,Squire Tuck,Instrumental,Folk
+126242,Squire Tuck,Instrumental,Folk
+126243,Squire Tuck,Instrumental,Instrumental
+126507,CROCODILE TEARS,Experimental,Rock
+127180,Wintermitts,Pop,Pop
+127181,Wintermitts,Pop,Rock
+127182,Wintermitts,Pop,Pop
+127183,Wintermitts,Pop,Pop
+127184,Wintermitts,Pop,Pop
+127185,Wintermitts,Pop,Pop
+127186,Wintermitts,Pop,Pop
+127187,Wintermitts,Pop,Pop
+127188,Wintermitts,Pop,Rock
+127189,Wintermitts,Pop,Folk
+127330,Sunshine and the Rain,Rock,Rock
+127331,Squire Tuck,Instrumental,Folk
+127484,Hyaena Fierling & MUTATE,Experimental,Experimental
+127519,Squire Tuck,Instrumental,Folk
+127520,Squire Tuck,Instrumental,Folk
+127559,Droopies,Rock,Pop
+128441,The Impossebulls,Hip-Hop,Hip-Hop
+128878,Squire Tuck,Experimental,Instrumental
+128879,Squire Tuck,Experimental,Instrumental
+128880,Squire Tuck,Experimental,Instrumental
+128881,Squire Tuck,Experimental,Instrumental
+128882,Squire Tuck,Experimental,Instrumental
+128885,Squire Tuck,Instrumental,Instrumental
+128886,Squire Tuck,Instrumental,Instrumental
+128887,Squire Tuck,Instrumental,Folk
+128888,Squire Tuck,Instrumental,Instrumental
+130752,Squire Tuck,Instrumental,Instrumental
+131410,Suburban Howl,Experimental,Experimental
+131476,Squire Tuck,Instrumental,Instrumental
+131932,Edessa,International,International
+131933,Edessa,International,Instrumental
+131934,Edessa,International,International
+131935,Edessa,International,International
+131936,Edessa,International,International
+132117,Timezone LaFontaine,Hip-Hop,Hip-Hop
+132171,Ulises Lima,Rock,Rock
+132448,Nihilore,Electronic,Instrumental
+133102,Squire Tuck,Instrumental,Folk
+133681,Squire Tuck,Instrumental,Instrumental
+133772,Hearse Pileup,Rock,Rock
+134486,Squire Tuck,Pop,Folk
+134790,Pianochocolate,Instrumental,Electronic
+134791,Pianochocolate,Instrumental,Instrumental
+134792,Pianochocolate,Instrumental,Pop
+134793,Pianochocolate,Instrumental,Instrumental
+134794,Pianochocolate,Instrumental,Instrumental
+134795,Pianochocolate,Instrumental,Instrumental
+134796,Pianochocolate,Instrumental,Hip-Hop
+134797,Pianochocolate,Instrumental,Electronic
+136054,Sinapsi,Rock,Rock
+137605,Sunshine and the Rain,Rock,Rock
+137624,The Sun Through A Telescope,Rock,Rock
+137627,The Sun Through A Telescope,Rock,Instrumental
+137630,The Sun Through A Telescope,Rock,Rock
+137631,The Sun Through A Telescope,Rock,Experimental
+137632,The Sun Through A Telescope,Rock,Rock
+138018,Christian Flanders,Instrumental,Instrumental
+138019,Christian Flanders,Instrumental,Instrumental
+138020,Christian Flanders,Instrumental,Instrumental
+138021,Christian Flanders,Instrumental,Instrumental
+138022,Christian Flanders,Instrumental,Instrumental
+138023,Christian Flanders,Instrumental,Instrumental
+138024,Christian Flanders,Instrumental,Instrumental
+138025,Christian Flanders,Instrumental,Instrumental
+138026,Christian Flanders,Instrumental,Pop
+139933,Resonancedj & Giulio Maddaloni,Electronic,Electronic
+139934,Resonancedj & Giulio Maddaloni,Electronic,Pop
+139935,Resonancedj & Giulio Maddaloni,Electronic,Electronic
+139936,Resonancedj & Giulio Maddaloni,Electronic,Electronic
+139937,Resonancedj & Giulio Maddaloni,Electronic,Electronic
+140043,The Blessed Cassettes,Rock,Rock
+140609,The Impossebulls,Hip-Hop,Hip-Hop
+140620,The Impossebulls,Hip-Hop,Hip-Hop
+140621,The Impossebulls,Hip-Hop,Hip-Hop
+140623,The Impossebulls,Hip-Hop,Hip-Hop
+140625,The Impossebulls,Hip-Hop,Hip-Hop
+140626,The Impossebulls,Hip-Hop,Hip-Hop
+140922,Nihilore,Electronic,Electronic
+140923,Nihilore,Electronic,Electronic
+140924,Nihilore,Electronic,Pop
+140925,Nihilore,Electronic,Electronic
+140926,Nihilore,Electronic,Electronic
+140933,Nihilore,Electronic,Instrumental
+140934,Nihilore,Electronic,Electronic
+141616,Barbarix,Electronic,Electronic
+141617,Barbarix,Electronic,Electronic
+141618,Barbarix,Electronic,Experimental
+141619,Barbarix,Electronic,Electronic
+141877,Nocturnal Mayhem,Rock,Rock
+141878,Nocturnal Mayhem,Rock,Rock
+142358,The Impossebulls,Hip-Hop,Hip-Hop
+142359,The Impossebulls,Hip-Hop,Hip-Hop
+142360,The Impossebulls,Hip-Hop,Hip-Hop
+142361,The Impossebulls,Hip-Hop,Hip-Hop
+142362,The Impossebulls,Hip-Hop,Rock
+142533,Terratombats,International,Hip-Hop
+142534,Terratombats,International,International
+142535,Terratombats,International,International
+142536,Terratombats,International,Pop
+142537,Terratombats,International,Pop
+142538,Terratombats,International,International
+142539,Terratombats,International,Folk
+144212,The Impossebulls,Hip-Hop,Hip-Hop
+144213,The Impossebulls,Hip-Hop,Hip-Hop
+144214,The Impossebulls,Hip-Hop,Hip-Hop
+144215,The Impossebulls,Hip-Hop,Hip-Hop
+144216,The Impossebulls,Hip-Hop,Hip-Hop
+144592,Trillion Catz,Electronic,Electronic
+145067,TxSxBx,Rock,Experimental
+145068,TxSxBx,Rock,Experimental
+145457,Squire Tuck,Instrumental,Folk
+145458,Squire Tuck,Instrumental,Folk
+145475,Squire Tuck,Instrumental,Electronic
+145476,Squire Tuck,Instrumental,Electronic
+145477,Squire Tuck,Instrumental,Instrumental
+145747,The Impossebulls,Hip-Hop,Hip-Hop
+145748,The Impossebulls,Hip-Hop,Hip-Hop
+145749,The Impossebulls,Hip-Hop,Hip-Hop
+145750,The Impossebulls,Hip-Hop,Hip-Hop
+145751,The Impossebulls,Hip-Hop,Hip-Hop
+145762,Squire Tuck,Instrumental,Folk
+145777,Squire Tuck,Instrumental,Folk
+145887,Squire Tuck,Instrumental,Folk
+147020,The Impossebulls,Hip-Hop,Hip-Hop
+147021,The Impossebulls,Hip-Hop,Hip-Hop
+147022,The Impossebulls,Hip-Hop,Hip-Hop
+147023,The Impossebulls,Hip-Hop,Hip-Hop
+147024,The Impossebulls,Hip-Hop,Hip-Hop
+147261,Lozo Musico,Hip-Hop,Hip-Hop
+148002,Squire Tuck,Instrumental,Instrumental
+148028,BoyHoodBuchi,Hip-Hop,Hip-Hop
+148031,BoyHoodBuchi,Hip-Hop,Hip-Hop
+148032,BoyHoodBuchi,Hip-Hop,Pop
+148082,Queen Elephantine,Experimental,Experimental
+148430,Poder Fantasma,International,International
+148606,Red Crickets,Pop,Pop
+148607,Red Crickets,Pop,Pop
+148608,Red Crickets,Pop,Pop
+148609,Red Crickets,Pop,Pop
+148610,Red Crickets,Pop,Pop
+148611,Red Crickets,Pop,Pop
+148612,Red Crickets,Pop,Pop
+148613,Red Crickets,Pop,Pop
+149623,Abdu Ali,Hip-Hop,Hip-Hop
+149625,Abdu Ali,Hip-Hop,Hip-Hop
+149626,Abdu Ali,Hip-Hop,Hip-Hop
+150015,Urs Graf Consort,Pop,Folk
+150017,Urs Graf Consort,Pop,Pop
+150018,Urs Graf Consort,Pop,Hip-Hop
+150287,The Impossebulls,Hip-Hop,Hip-Hop
+150288,The Impossebulls,Hip-Hop,Hip-Hop
+154303,Fleslit,Hip-Hop,Hip-Hop
+154305,Fleslit,Hip-Hop,Electronic
+154306,Fleslit,Hip-Hop,Electronic
+154307,Fleslit,Hip-Hop,Hip-Hop
+154308,Fleslit,Hip-Hop,Electronic
+154309,Fleslit,Hip-Hop,Hip-Hop

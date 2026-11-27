@@ -1,0 +1,131 @@
+{
+  "name": "level1_cnn_seed1_test",
+  "time": "2026-11-27 19:57:07",
+  "config": {
+    "task": "FMA-small genre classification",
+    "model": "Level 1: 4-block CNN on log-mel spectrograms (128 mels, 10 s crops)",
+    "cache": "/content/drive/MyDrive/fma_cache",
+    "meta": "/content/fma_metadata",
+    "name": "level1_cnn_seed1",
+    "epochs": 60,
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "schedule": "cosine",
+    "seed": 1,
+    "test": true,
+    "crop_frames": 431,
+    "eval_crops": [
+      0,
+      430,
+      861
+    ],
+    "train_mean": -2.8232658338609578,
+    "train_std": 4.066136674978959,
+    "n_params": 98664,
+    "best_epoch": 52,
+    "n_train": 6394,
+    "n_val": 800,
+    "n_test": 800,
+    "gpu": "Tesla T4",
+    "chance_accuracy": 0.125,
+    "minutes": 11.4
+  },
+  "metrics": {
+    "accuracy": 0.55,
+    "macro_f1": 0.5527066821607594,
+    "confusion_matrix": [
+      [
+        64,
+        8,
+        5,
+        6,
+        7,
+        7,
+        3,
+        0
+      ],
+      [
+        9,
+        42,
+        10,
+        2,
+        21,
+        3,
+        10,
+        3
+      ],
+      [
+        0,
+        26,
+        46,
+        1,
+        3,
+        8,
+        12,
+        4
+      ],
+      [
+        5,
+        4,
+        0,
+        83,
+        3,
+        1,
+        4,
+        0
+      ],
+      [
+        4,
+        10,
+        25,
+        1,
+        45,
+        5,
+        7,
+        3
+      ],
+      [
+        4,
+        0,
+        24,
+        5,
+        3,
+        56,
+        7,
+        1
+      ],
+      [
+        11,
+        3,
+        10,
+        11,
+        6,
+        8,
+        46,
+        5
+      ],
+      [
+        1,
+        8,
+        7,
+        1,
+        5,
+        9,
+        11,
+        58
+      ]
+    ],
+    "labels": [
+      "Electronic",
+      "Experimental",
+      "Folk",
+      "Hip-Hop",
+      "Instrumental",
+      "International",
+      "Pop",
+      "Rock"
+    ]
+  }
+}

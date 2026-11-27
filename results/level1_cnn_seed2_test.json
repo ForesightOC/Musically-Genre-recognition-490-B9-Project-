@@ -1,0 +1,131 @@
+{
+  "name": "level1_cnn_seed2_test",
+  "time": "2026-11-27 20:08:33",
+  "config": {
+    "task": "FMA-small genre classification",
+    "model": "Level 1: 4-block CNN on log-mel spectrograms (128 mels, 10 s crops)",
+    "cache": "/content/drive/MyDrive/fma_cache",
+    "meta": "/content/fma_metadata",
+    "name": "level1_cnn_seed2",
+    "epochs": 60,
+    "batch": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.3,
+    "schedule": "cosine",
+    "seed": 2,
+    "test": true,
+    "crop_frames": 431,
+    "eval_crops": [
+      0,
+      430,
+      861
+    ],
+    "train_mean": -2.8232658338609578,
+    "train_std": 4.066136674978959,
+    "n_params": 98664,
+    "best_epoch": 50,
+    "n_train": 6394,
+    "n_val": 800,
+    "n_test": 800,
+    "gpu": "Tesla T4",
+    "chance_accuracy": 0.125,
+    "minutes": 11.4
+  },
+  "metrics": {
+    "accuracy": 0.565,
+    "macro_f1": 0.5638598185169243,
+    "confusion_matrix": [
+      [
+        77,
+        2,
+        4,
+        5,
+        9,
+        1,
+        2,
+        0
+      ],
+      [
+        13,
+        43,
+        8,
+        3,
+        22,
+        2,
+        7,
+        2
+      ],
+      [
+        1,
+        25,
+        41,
+        1,
+        6,
+        8,
+        16,
+        2
+      ],
+      [
+        6,
+        2,
+        0,
+        84,
+        2,
+        0,
+        5,
+        1
+      ],
+      [
+        6,
+        10,
+        22,
+        1,
+        48,
+        3,
+        7,
+        3
+      ],
+      [
+        8,
+        0,
+        21,
+        5,
+        3,
+        56,
+        6,
+        1
+      ],
+      [
+        14,
+        7,
+        8,
+        18,
+        1,
+        5,
+        43,
+        4
+      ],
+      [
+        4,
+        6,
+        7,
+        2,
+        3,
+        6,
+        12,
+        60
+      ]
+    ],
+    "labels": [
+      "Electronic",
+      "Experimental",
+      "Folk",
+      "Hip-Hop",
+      "Instrumental",
+      "International",
+      "Pop",
+      "Rock"
+    ]
+  }
+}
