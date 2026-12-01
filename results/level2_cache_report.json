@@ -1,0 +1,21 @@
+{
+  "name": "level2_cache_report",
+  "time": "2026-12-01 09:39:19",
+  "config": {
+    "model": "MIT/ast-finetuned-audioset-10-10-0.4593",
+    "sr": 16000,
+    "frames": 2998,
+    "n_mels": 128,
+    "features": "ASTFeatureExtractor: Kaldi fbank, 25 ms window, 10 ms hop, normalized with AudioSet mean and std",
+    "dtype": "float16"
+  },
+  "metrics": {
+    "n_cached": 7994,
+    "cached_per_split": {
+      "training": 6394,
+      "validation": 800,
+      "test": 800
+    },
+    "minutes": 15.9
+  }
+}

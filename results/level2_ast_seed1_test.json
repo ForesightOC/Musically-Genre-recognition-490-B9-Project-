@@ -1,0 +1,132 @@
+{
+  "name": "level2_ast_seed1_test",
+  "time": "2026-12-01 10:54:33",
+  "config": {
+    "task": "FMA-small genre classification",
+    "model": "Level 2: AST (MIT/ast-finetuned-audioset-10-10-0.4593), pretrained on AudioSet, fine-tuned, 10.24 s crops",
+    "cache": "/content/fma_ast_cache",
+    "meta": "/content/fma_metadata",
+    "name": "level2_ast_seed1",
+    "epochs": 3,
+    "batch": 8,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup": 0.1,
+    "freeze": 0,
+    "train_limit": 0,
+    "seed": 1,
+    "test": true,
+    "crop_frames": 1024,
+    "eval_crops": [
+      0,
+      987,
+      1974
+    ],
+    "precision": "mixed float16",
+    "n_params": 86194952,
+    "n_trainable": 86194952,
+    "best_epoch": 3,
+    "n_train": 6394,
+    "n_val": 800,
+    "n_test": 800,
+    "gpu": "Tesla T4",
+    "chance_accuracy": 0.125,
+    "minutes": 28.0
+  },
+  "metrics": {
+    "accuracy": 0.61875,
+    "macro_f1": 0.6214625326522618,
+    "confusion_matrix": [
+      [
+        82,
+        5,
+        4,
+        2,
+        6,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        51,
+        9,
+        2,
+        19,
+        2,
+        10,
+        2
+      ],
+      [
+        0,
+        32,
+        40,
+        0,
+        3,
+        3,
+        21,
+        1
+      ],
+      [
+        3,
+        4,
+        0,
+        88,
+        1,
+        1,
+        3,
+        0
+      ],
+      [
+        4,
+        11,
+        30,
+        1,
+        42,
+        1,
+        8,
+        3
+      ],
+      [
+        4,
+        0,
+        14,
+        4,
+        1,
+        73,
+        2,
+        2
+      ],
+      [
+        10,
+        5,
+        7,
+        10,
+        4,
+        4,
+        55,
+        5
+      ],
+      [
+        1,
+        8,
+        6,
+        0,
+        1,
+        3,
+        17,
+        64
+      ]
+    ],
+    "labels": [
+      "Electronic",
+      "Experimental",
+      "Folk",
+      "Hip-Hop",
+      "Instrumental",
+      "International",
+      "Pop",
+      "Rock"
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "name": "level2_ast_seed0_val",
+  "time": "2026-12-01 10:25:18",
+  "config": {
+    "task": "FMA-small genre classification",
+    "model": "Level 2: AST (MIT/ast-finetuned-audioset-10-10-0.4593), pretrained on AudioSet, fine-tuned, 10.24 s crops",
+    "cache": "/content/fma_ast_cache",
+    "meta": "/content/fma_metadata",
+    "name": "level2_ast_seed0",
+    "epochs": 3,
+    "batch": 8,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "warmup": 0.1,
+    "freeze": 0,
+    "train_limit": 0,
+    "seed": 0,
+    "test": true,
+    "crop_frames": 1024,
+    "eval_crops": [
+      0,
+      987,
+      1974
+    ],
+    "precision": "mixed float16",
+    "n_params": 86194952,
+    "n_trainable": 86194952,
+    "best_epoch": 2,
+    "n_train": 6394,
+    "n_val": 800,
+    "n_test": 800,
+    "gpu": "Tesla T4",
+    "chance_accuracy": 0.125,
+    "minutes": 27.2
+  },
+  "metrics": {
+    "accuracy": 0.665,
+    "macro_f1": 0.6499590848068972,
+    "confusion_matrix": [
+      [
+        75,
+        6,
+        1,
+        8,
+        6,
+        1,
+        2,
+        1
+      ],
+      [
+        7,
+        75,
+        4,
+        1,
+        8,
+        0,
+        1,
+        4
+      ],
+      [
+        1,
+        5,
+        88,
+        0,
+        1,
+        0,
+        4,
+        1
+      ],
+      [
+        22,
+        3,
+        3,
+        67,
+        0,
+        3,
+        2,
+        0
+      ],
+      [
+        7,
+        22,
+        4,
+        0,
+        55,
+        0,
+        7,
+        5
+      ],
+      [
+        7,
+        3,
+        9,
+        1,
+        5,
+        73,
+        1,
+        1
+      ],
+      [
+        22,
+        23,
+        16,
+        8,
+        5,
+        2,
+        16,
+        8
+      ],
+      [
+        3,
+        1,
+        5,
+        0,
+        2,
+        1,
+        5,
+        83
+      ]
+    ],
+    "labels": [
+      "Electronic",
+      "Experimental",
+      "Folk",
+      "Hip-Hop",
+      "Instrumental",
+      "International",
+      "Pop",
+      "Rock"
+    ],
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.202774869060755,
+        "val_loss": 1.0883307456970215,
+        "val_accuracy": 0.6200000047683716
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.8794145639851797,
+        "val_loss": 1.021141529083252,
+        "val_accuracy": 0.6650000214576721
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.6436532192773509,
+        "val_loss": 1.0299495458602905,
+        "val_accuracy": 0.6637499928474426
+      }
+    ]
+  }
+}

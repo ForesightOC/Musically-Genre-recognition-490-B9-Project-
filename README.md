@@ -104,12 +104,22 @@ Broken clips: 6 of the 8,000 clips could not be used (results/cache_report.json)
 
 Level 3, revised: Level 1 and the artist counts changed my question. In the test set, 91 of the 100 Folk tracks are by one artist, Big Blood, and in Level 0, Folk recall drops from 79% on validation to 18% on test. Folk loses 61 correct clips, the largest drop of any genre; overall, Level 0 gets 69 fewer clips right on test (402 vs 333). A better model did not close the gap: Level 1 loses 8.5 points from validation to test, Level 0 8.6, and Folk loses 41 correct clips on average over the seeds, the largest drop of any genre, while Level 1 gets 68 fewer clips right overall (504 vs 436); Experimental (−27) and International (−18) also drop. Other genres are also dominated by single artists in validation and test (68 of 100 Hip-Hop test tracks are by The Impossebulls, and 50 of 100 Instrumental test tracks are by Squire Tuck), while no training artist has more than 26% of its genre (results/level3_artists.json). My new question: how much of each model's validation–test gap comes from genres dominated by a single artist? Evidence: per-genre recall on validation and test for Levels 0, 1 and 2; accuracy recomputed with each artist weighted equally; and a bootstrap that resamples artists rather than clips, because clips by the same artist are not independent.
 
+**(e) Level 2 (added for the presentation).**
+*What I ran.* `level2_ast.py` fine-tunes the Audio Spectrogram Transformer (`MIT/ast-finetuned-audioset-10-10-0.4593`, 86.2M parameters), a ViT-Base pretrained on ImageNet and then on AudioSet (about 2M clips, 527 sound classes). I replaced its output layer with an 8-genre linear head and trained the whole network with AdamW: learning rate 2×10⁻⁵, 3 epochs, linear warmup (10%) and decay, batch 8. The input is AST's own features (16 kHz audio, 128 filterbanks, 10 ms hop) on 10.24-second crops; at evaluation, the scores of three crops per clip are averaged, as in Level 1. I kept the epoch with the best validation accuracy and evaluated each of 3 seeds once on test.
+
+*How it compares.* AST beats the Level 1 CNN by 3.4 points on validation (66.3 vs 63.0) and 7.0 on test (61.4 vs 54.5), and varies less between seeds. Its validation–test gap is 4.9 points, against 8.5 for Level 1 and 8.6 for Level 0. I think pretraining is the main reason: the CNN learns only from 6,394 clips, while AST has already heard millions. But AST also differs in its input features and architecture, and my runs do not separate these effects. The errors look like Level 1's: on test, Instrumental is called Folk 29 times and Folk is called Experimental 25 times (on average over the three seeds), while Hip-Hop (87%) and Electronic (81%) are the easiest. Folk test recall is still only 45%, against 84% on validation, which supports my Level 3 question.
+
 ## Results
 
-| Level | Model | Validation accuracy | Test accuracy | Results file |
-|---|---|---:|---:|---|
-| 0 | Logistic regression on MFCC summary features | 0.5025 | 0.4163 | `results/level0_fma_val.json`, `results/level0_fma_test.json` |
-| 1 | CNN on log-mel spectrograms, cosine schedule, 60 epochs (3 seeds, mean ± sd) | 0.6296 ± 0.0109 | 0.5446 ± 0.0236 | `results/level1_cnn_seed{0,1,2}_{val,test}.json`, `results/level1_cnn_summary.json` |
+Accuracy and macro-F1, %. 800 validation and 800 test clips, 100 per genre.
+Levels 1–2: mean ± sample standard deviation over seeds 0, 1, 2. Settings chosen on validation; test used once per seed.
+
+| Level | Model | Val acc | Val macro-F1 | Test acc | Test macro-F1 | Results files |
+|---|---|---|---|---|---|---|
+| – | Chance (always one genre) | 12.5 | – | 12.5 | – | – |
+| 0 | Logistic regression on MFCC statistics (1 run) | 50.3 | 49.1 | 41.6 | 41.1 | `results/level0_fma_{val,test}.json` |
+| 1 | CNN on log-mel spectrograms, cosine schedule | 63.0 ± 1.1 | 62.0 ± 0.9 | 54.5 ± 2.4 | 54.6 ± 2.2 | `results/level1_cnn_summary.json` |
+| 2 | AST, fine-tuned | 66.3 ± 0.8 | 65.7 ± 0.9 | 61.4 ± 0.5 | 61.4 ± 0.7 | `results/level2_ast_summary.json` |
 
 ## How to run
 
