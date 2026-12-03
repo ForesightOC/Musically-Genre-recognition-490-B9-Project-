@@ -1,6 +1,6 @@
 {
   "name": "level0_fma_test",
-  "time": "2026-11-05 11:43:00",
+  "time": "2026-12-03 13:00:17",
   "config": {
     "task": "FMA-small genre classification",
     "model": "Level 0: StandardScaler + LogisticRegression on MFCC summary features",

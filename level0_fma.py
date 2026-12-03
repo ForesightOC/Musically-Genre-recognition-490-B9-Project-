@@ -101,5 +101,10 @@ def evaluate(y_true, y_pred):
     }
 
 
-save_results("level0_fma_val", evaluate(y_va, model.predict(X_va)), config)
-save_results("level0_fma_test", evaluate(y_te, model.predict(X_te)), config)
+for short, X, y in [("val", X_va, y_va), ("test", X_te, y_te)]:
+    pred = model.predict(X)
+    save_results(f"level0_fma_{short}", evaluate(y, pred), config)
+    # one row per track, like Levels 1 and 2, for the artist analysis in level3_gap.py
+    pd.DataFrame({"track_id": y.index, "artist": artist[y.index].to_numpy(),
+                  "genre": y.to_numpy(), "predicted": pred}).to_csv(
+        f"results/level0_fma_{short}_predictions.csv", index=False)
