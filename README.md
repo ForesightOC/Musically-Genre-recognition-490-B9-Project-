@@ -121,14 +121,58 @@ Levels 1–2: mean ± sample standard deviation over seeds 0, 1, 2. Settings cho
 | 1 | CNN on log-mel spectrograms, cosine schedule | 63.0 ± 1.1 | 62.0 ± 0.9 | 54.5 ± 2.4 | 54.6 ± 2.2 | `results/level1_cnn_summary.json` |
 | 2 | AST, fine-tuned | 66.3 ± 0.8 | 65.7 ± 0.9 | 61.4 ± 0.5 | 61.4 ± 0.7 | `results/level2_ast_summary.json` |
 
-## How to run
+## How to reproduce
 
-Download https://os.unil.cloud.switch.ch/fma/fma_metadata.zip (about 342 MiB) and unzip it next to the scripts, so that `fma_metadata/tracks.csv` exists. Then:
+Run the scripts in this order. Each one writes its numbers to `results/` (and figures to `figures/`).
+
+**1. Level 0 and the data check (laptop, CPU, a few minutes).** Download https://os.unil.cloud.switch.ch/fma/fma_metadata.zip (about 342 MiB) and unzip it next to the scripts, so that `fma_metadata/tracks.csv` exists. Then:
 
 ```
 pip install -r requirements.txt
-python level0_fma.py
-python data_check.py
+python level0_fma.py          # Level 0: chooses C on validation, then val and test once
+python data_check.py          # class counts per split, artist overlap
+python level3_artists.py      # artists per genre and split
+```
+
+**2. Colab setup (T4 GPU), once per session.** Mount Google Drive, then clone this repository and get the data:
+
+```
+%cd /content
+!git clone https://github.com/ForesightOC/Musically-Genre-recognition-490-B9-Project- project
+!wget -q https://os.unil.cloud.switch.ch/fma/fma_metadata.zip && unzip -q fma_metadata.zip
+!wget -q https://os.unil.cloud.switch.ch/fma/fma_small.zip && unzip -q fma_small.zip   # 7.2 GiB of audio
+%cd /content/project
+```
+
+**3. Level 1: CNN on log-mel spectrograms (Colab).** The cache is built once and saved to Drive.
+
+```
+python level1_cache_mels.py --audio /content/fma_small --meta /content/fma_metadata --out /content/drive/MyDrive/fma_cache
+python level1_cnn.py --schedule cosine --epochs 60 --seed 0 --name level1_cnn_seed0 --test   # about 11 min
+python level1_cnn.py --schedule cosine --epochs 60 --seed 1 --name level1_cnn_seed1 --test
+python level1_cnn.py --schedule cosine --epochs 60 --seed 2 --name level1_cnn_seed2 --test
+python level1_summary.py                        # mean ± sd over the 3 seeds
+python level1_figure.py level1_cnn_seed0        # learning curve
+python level1_per_genre.py                      # recall per genre, Levels 0 and 1
+```
+
+The two validation-only runs that chose the schedule were `python level1_cnn.py` (constant, 30 epochs, `results/level1_cnn_val.json`) and `python level1_cnn.py --schedule cosine --epochs 60 --name level1_cnn_cosine`.
+
+**4. Level 2: fine-tuned AST (Colab).** The cache of AST input features (about 6 GB) is built once, saved to Drive, and copied to local disk before training.
+
+```
+python level2_cache_fbank.py --audio /content/fma_small --level1-index /content/drive/MyDrive/fma_cache/index.csv --out /content/drive/MyDrive/fma_ast_cache
+!cp -r /content/drive/MyDrive/fma_ast_cache /content/
+python level2_ast.py --seed 0 --name level2_ast_seed0 --test   # about 28 min
+python level2_ast.py --seed 1 --name level2_ast_seed1 --test
+python level2_ast.py --seed 2 --name level2_ast_seed2 --test
+python level1_summary.py level2_ast             # mean ± sd over the 3 seeds
+```
+
+**5. Level 3 (laptop, CPU, seconds).** Copy the Level 1 and 2 files from Colab's `results/` into `results/` here (they are in this repository), then:
+
+```
+python level3_gap.py          # val-test gap on all vs non-dominated genres, artist bootstrap
 ```
 
 `mustcite.py` and the `data/` folder come from the course starter repository. This project only uses `save_results` from `mustcite.py`, and `level0_task_*.py` are the starter's unused examples.
