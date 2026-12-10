@@ -1,0 +1,259 @@
+% Final report, CSCI 490-B9 Deep Learning, Fall 2026.
+% Compile on Overleaf (pdfLaTeX). Needs the two figures in this folder:
+%   level1_cnn_seed0_curve.png  (from figures/, made by level1_figure.py)
+%   level3_gap.png              (from figures/, made by level3_gap.py)
+% Every number comes from a file in results/ (see the table captions).
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hyphens]{url}
+\usepackage[T1]{fontenc}
+
+\begin{document}
+
+\title{Which Genre Is This Song? From MFCC Statistics\\to a Fine-Tuned Audio Spectrogram Transformer on FMA-small}
+
+\author{\IEEEauthorblockN{Osabo Christopher (Z1967444)}
+\IEEEauthorblockA{CSCI 490-B9 Deep Learning, Fall 2026\\
+Northern Illinois University}}
+
+\maketitle
+
+\begin{abstract}
+Given a 30-second music clip from FMA-small, I predict its top-level genre, one of eight. I use the official split (6,400 training, 800 validation and 800 test tracks), where no artist appears in more than one split, so every test artist is new to the model. Logistic regression on 140 MFCC summary statistics (Level 0) reaches 41.6\% test accuracy. A small CNN trained from scratch on log-mel spectrograms, with four convolutional blocks and a linear output layer (98,664 parameters, Level 1), reaches $54.5\pm2.4$\%. The Audio Spectrogram Transformer (AST), pretrained on AudioSet and fine-tuned (Level 2), reaches $61.4\pm0.5$\% (mean $\pm$ sd over three seeds). Guessing gets 12.5\%. All three models do worse on test than on validation, by 8.6, 8.5 and 4.9 points. Level 3 asks how much of this gap comes from genres in which one artist has at least half of the genre's clips in a split, such as test Folk, where 91 of 100 clips are by one artist. Leaving out the three such genres shrinks the gap to 6.6, 5.9 and 1.9 points. Counting every artist once removes it entirely (1.7, $-1.6$ and $-4.0$ points), and a bootstrap over artists cannot tell it from zero: the gap mostly reflects which artists each split contains.
+\end{abstract}
+
+\section{Introduction}
+Music sites that accept uploads, such as the Free Music Archive, rely on artists to tag their own tracks, and those tags are often missing or inconsistent. A model that predicts genre from the audio could suggest or check tags at upload time, and help place new tracks that have no listening history. The task is hard because genre is defined by people, not only by sound: Experimental, International and Pop are broad categories that overlap with the others. A model must also work on artists it has never heard. I compare three models on FMA-small: logistic regression on MFCC statistics (Level 0, 41.6\% test accuracy), a CNN I train on log-mel spectrograms (Level 1, $54.5\pm2.4$\%), and a fine-tuned pretrained AST (Level 2, $61.4\pm0.5$\%). Each level is clearly better than the last, but all three score lower on test than on validation. Level 3 asks where that gap comes from. The answer is mostly artist sampling: with every artist counted once, the gap falls from 4.9--8.6 points to between $-4.0$ and 1.7.
+
+\section{Related Work}
+\textbf{The dataset.} Defferrard et al.~\cite{fma} introduced FMA, proposed the train/validation/test split I use, and reported baselines on the precomputed audio features; my Level 0 uses the same features. Their split filters artists, so no artist is shared between sets. Flexer~\cite{flexer} showed that genre classifiers score markedly higher when the same artist appears in training and test, because they learn artist and production cues; this is the reason I check the split and the motivation for my Level 3 question.
+
+\textbf{CNNs on spectrograms.} Choi et al.~\cite{choi} trained convolutional networks on mel-spectrograms for music tagging, the approach behind my Level 1. Many public projects apply such CNNs to FMA-small, for example~\cite{abhik}, which trains on the first 10 seconds of each song. My CNN differs in training on random 10-second crops, averaging three crops at evaluation, and reporting three seeds on the official split.
+
+\textbf{Pretrained audio transformers.} Gong et al.~\cite{ast} proposed AST, a vision-transformer~\cite{vit} that reads a spectrogram as patches, initialized from ImageNet and trained on AudioSet~\cite{audioset}. Rood et al.~\cite{rood} fine-tuned the same Hugging Face AST on FMA and found that it overfits quickly. I fine-tune the same checkpoint, but on cached features within a 30-minute budget, compare it with my own CNN on identical splits, and use it to study the validation--test gap rather than only the best score.
+
+\section{Data}
+FMA-small~\cite{fma} contains 8,000 MP3 clips of 30 seconds, 1,000 for each of eight top-level genres: Electronic, Experimental, Folk, Hip-Hop, Instrumental, International, Pop and Rock. The metadata is licensed CC BY 4.0, and each track has its own Creative Commons license. I use the official split from \texttt{tracks.csv}: 800 training, 100 validation and 100 test clips per genre (6,400\,/\,800\,/\,800), from 1,888, 219 and 202 artists. I checked that no artist appears in more than one split, so every test artist is new to the model.
+
+\textbf{Data check.} Decoding all clips (\texttt{cache\_report.json}) found 6 unusable clips, all in training: 3 could not be decoded and 3 are under 2 seconds long (0.5--1.6\,s). Levels 1 and 2 therefore train on 6,394 clips; validation and test are complete and identical for all levels. Reading three random training samples per genre showed questionable examples (a Hip-Hop track marked ``Acapella'', a Pop clip titled ``Interview'' from a live radio show), International as a region rather than a sound, and a few artists filling whole genres. Counting artists confirmed the last point (\texttt{level3\_artists.json}): in training, no artist has more than 26\% of a genre (Blue Dot Sessions, 208 of 800 Instrumental clips), but validation and test are far more concentrated. In test, 91 of 100 Folk clips are by Big Blood, 68 of 100 Hip-Hop clips by The Impossebulls and 50 of 100 Instrumental clips by Squire Tuck; in validation, 55 of 100 Hip-Hop clips are by Kellee Maize and 41 of 100 Pop clips by Phemale (Table~\ref{tab:artists}). Validation and test therefore measure a genre partly by how well the model handles one or two artists, which training never contained.
+
+\begin{table}[!t]
+\caption{Artists per genre and split, and the share of the genre's clips made by its most frequent artist, \% (\texttt{results/level3\_artists.json}).}
+\label{tab:artists}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{Artists} & \multicolumn{3}{c}{Top-artist share, \%}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Genre & Train & Val & Test & Train & Val & Test\\
+\midrule
+Electronic    & 291 & 36 & 33 & 3.8  & 15 & 15\\
+Experimental  & 393 & 45 & 44 & 2.8  & 29 & 24\\
+Folk          & 215 & 25 & 9  & 5.6  & 17 & \textbf{91}\\
+Hip-Hop       & 162 & 17 & 15 & 5.3  & 55 & 68\\
+Instrumental  & 98  & 11 & 11 & 26.0 & 47 & 50\\
+International & 205 & 25 & 25 & 3.6  & 23 & 27\\
+Pop           & 243 & 26 & 28 & 3.5  & 41 & 29\\
+Rock          & 361 & 43 & 44 & 2.6  & 21 & 15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methods}
+All settings were chosen on validation; test was used once per model and seed.
+
+\textbf{Level 0: logistic regression.} The input is the 140 MFCC statistics provided in \texttt{features.csv} (20 coefficients $\times$ 7 statistics, computed over the whole clip), standardized with training statistics. I trained multinomial logistic regression (scikit-learn, L-BFGS) for $C \in \{0.001, 0.01, 0.1, 1, 10\}$ and chose $C = 0.01$, the best on validation.
+
+\textbf{Level 1: CNN on log-mel spectrograms.} Each clip is decoded once with librosa (22,050\,Hz, mono), turned into a 128-band mel spectrogram (window 2,048, hop 512, so 1,292 frames for 30\,s), log-compressed as $\ln(\mathrm{mel}+10^{-6})$ and cached as float16. Inputs are normalized with one mean and standard deviation computed over the training clips only. The model takes a 10-second crop ($1 \times 128 \times 431$) and has four blocks of $3 \times 3$ convolution, batch normalization, ReLU and $2 \times 2$ max-pooling with 16, 32, 64 and 128 channels, followed by global average pooling, dropout 0.3 and a linear layer with 8 outputs: 98,664 parameters. Training uses a new random crop of every clip in each epoch; evaluation averages the scores of three crops covering the clip. I used AdamW~\cite{adamw} (learning rate $10^{-3}$, weight decay $10^{-4}$, batch 64) and compared two schedules on validation: constant for 30 epochs (best epoch 25, 59.0\% validation accuracy, macro-F1 0.570) and cosine decay to 0~\cite{sgdr} over 60 epochs (best epoch 42, 61.8\%, macro-F1 0.609; Table~\ref{tab:schedule}). I chose cosine. In every run the epoch with the best validation accuracy is kept.
+
+Both runs differ in two things, the schedule and the number of epochs, so the table does not show which of them caused the 2.8-point gain. Across the three seeds of the chosen setting, validation accuracy ranges from 61.8 to 63.9\% (sd 1.1 points), so the gain is probably larger than seed noise, but the constant schedule ran with one seed only.
+
+\textbf{Level 2: fine-tuned AST.} I fine-tune \url{MIT/ast-finetuned-audioset-10-10-0.4593}~\cite{ast}, a 12-layer ViT-Base that reads the spectrogram as $16 \times 16$ patches and was pretrained on ImageNet and then AudioSet~\cite{audioset}. Its output layer is replaced by an 8-class linear layer, and the whole network is trained (86,194,952 parameters). The input is AST's own features (16\,kHz audio, 128 filterbank channels, 10\,ms hop) on 10.24-second crops of 1,024 frames, cached once; evaluation averages three crops per clip, as in Level 1. Training follows the usual fine-tuning recipe: AdamW with learning rate $2 \times 10^{-5}$, weight decay 0.01, linear warmup over the first 10\% of steps and linear decay, batch 8, 3 epochs, mixed precision. The best epoch on validation is kept (epoch 2 for seed 0). Table~\ref{tab:settings} lists the settings of both neural models side by side.
+
+\begin{table*}[!t]
+\caption{Settings of Levels 1 and 2, enough to rebuild both models. All choices made on validation.}
+\label{tab:settings}
+\centering
+\begin{tabular}{lll}
+\toprule
+& Level 1: CNN & Level 2: AST\\
+\midrule
+Input & log-mel, 22.05\,kHz, 128 bands & filterbank, 16\,kHz, 128 bands\\
+Frames per crop & 431 (10\,s, hop 23\,ms) & 1,024 (10.24\,s, hop 10\,ms)\\
+Eval crops / clip & 3, scores averaged & 3, scores averaged\\
+Parameters & 98,664 & 86,194,952 (all trained)\\
+Initialization & random & ImageNet, then AudioSet\\
+Optimizer & AdamW, wd $10^{-4}$ & AdamW, wd 0.01\\
+Learning rate & $10^{-3}$, cosine to 0 & $2 \times 10^{-5}$, 10\% warmup, linear\\
+Epochs / batch & 60 / 64 & 3 / 8\\
+Regularization & dropout 0.3, random crops & random crops\\
+Epoch kept & best validation accuracy & best validation accuracy\\
+Time per run (T4) & 11.3 min & 28.0 min\\
+Training clips & 6,394 & 6,394\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{Main results: accuracy and macro-F1, \%, on 800 validation and 800 test clips. Levels 1--2: mean $\pm$ sample sd over seeds 0, 1, 2. Gap: validation minus test accuracy, points. Files: \texttt{results/level0\_fma\_\{val,test\}.json}, \texttt{level1\_cnn\_summary.json}, \texttt{level2\_ast\_summary.json}.}
+\label{tab:main}
+\centering
+\begin{tabular}{llccccc}
+\toprule
+Level & Model & Val acc & Val macro-F1 & Test acc & Test macro-F1 & Gap\\
+\midrule
+-- & Chance (always one genre) & 12.5 & -- & 12.5 & -- & --\\
+0 & Logistic regression, MFCC statistics (1 run) & 50.3 & 49.1 & 41.6 & 41.1 & 8.6\\
+1 & CNN on log-mel spectrograms & $63.0 \pm 1.1$ & $62.0 \pm 0.9$ & $54.5 \pm 2.4$ & $54.6 \pm 2.2$ & 8.5\\
+2 & AST, pretrained on AudioSet, fine-tuned & $\mathbf{66.3 \pm 0.8}$ & $\mathbf{65.7 \pm 0.9}$ & $\mathbf{61.4 \pm 0.5}$ & $\mathbf{61.4 \pm 0.7}$ & 4.9\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{level1_cnn_seed0_curve.png}
+\caption{Level 1, seed 0, cosine schedule. Left: training and validation loss per epoch. Right: validation accuracy per epoch. Dashed line: the kept epoch (42).}
+\label{fig:curve}
+\end{figure*}
+
+\section{Experiments and Results}
+\textbf{Setup.} The metrics are accuracy and macro-F1 (F1 per genre, averaged equally). All genres have 100 validation and 100 test clips, so always predicting one genre gets 12.5\%. Levels 1 and 2 were each run with seeds 0, 1 and 2 on a free Colab Tesla T4; I report the mean $\pm$ sample standard deviation. One Level 1 run (60 epochs) took 11.3 minutes and one Level 2 run 28.0 minutes, including the test evaluation; Level 0 runs in minutes on a CPU.
+
+\textbf{Main results.} Table~\ref{tab:main} shows that each level improves clearly on the previous one, by 12.8 and 7.0 test points. The CNN's gain over Level 0 likely comes from the input: MFCC statistics average over the whole clip, while the CNN sees how the spectrogram changes over time and learns its own features. AST adds 3.4 points on validation and 7.0 on test and varies less between seeds. Pretraining on millions of clips is the most likely reason, but AST also differs in input features and architecture, and my runs do not separate these effects. Accuracy and macro-F1 are almost equal for every model, so no genre is being abandoned.
+
+\textbf{Training behaviour.} For the CNN (Fig.~\ref{fig:curve}), training loss falls steadily from 1.72 to 1.03, while validation loss is noisy for about 40 epochs and then levels off around 1.13--1.15 without rising, so the model does not clearly overfit; the kept epoch, 42, lies on that plateau. For AST (seed 0), validation accuracy is 62.0, 66.5 and 66.4\% after epochs 1--3, and validation loss is lowest after epoch 2 (1.021) while training loss keeps falling (1.20, 0.88, 0.64): fine-tuning starts to overfit after two epochs.
+
+\textbf{Past the average.} Table~\ref{tab:recall} shows that the CNN improves most on Experimental, Hip-Hop, Instrumental and International (16--28 points on validation), genres whose texture summary statistics blur. Pop barely improves on validation for any model, and Folk is the clearest outlier: 79--84\% on validation for all three models but 18--45\% on test. The test confusions of Level 2 (Table~\ref{tab:confusion}) stay among quiet, mostly acoustic genres: Instrumental is predicted as Folk 29 times, Folk as Experimental 25 times and as Pop 19 times, Experimental as Instrumental 18 times. Hip-Hop (87\%) and Electronic (81\%) are the easiest; a steady beat is my guess for why, but the model has no beat feature and I did not test this. Pop errors spread over all genres, consistent with Pop being a broad label in FMA.
+
+\begin{table}[!t]
+\caption{Level 1 schedule comparison on validation (seed 0, one run each; \texttt{level1\_cnn\_val.json}, \texttt{level1\_cnn\_cosine\_val.json}).}
+\label{tab:schedule}
+\centering
+\begin{tabular}{lccccc}
+\toprule
+Schedule & Epochs & Best epoch & Val acc & Val F1 & Minutes\\
+\midrule
+Constant $10^{-3}$ & 30 & 25 & 59.0 & 57.0 & 6.0\\
+Cosine $10^{-3} \to 0$ & 60 & 42 & \textbf{61.8} & \textbf{60.9} & 11.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Recall per genre, \% (correct of 100 clips), validation\,/\,test. Levels 1--2: mean of 3 seeds.}
+\label{tab:recall}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Genre & Level 0 & Level 1 & Level 2\\
+\midrule
+Electronic    & 55\,/\,54 & 61\,/\,65 & 70\,/\,81\\
+Experimental  & 41\,/\,28 & 69\,/\,42 & 75\,/\,50\\
+Folk          & 79\,/\,\textbf{18} & 81\,/\,\textbf{40} & 84\,/\,\textbf{45}\\
+Hip-Hop       & 49\,/\,63 & 74\,/\,83 & 67\,/\,87\\
+Instrumental  & 31\,/\,42 & 51\,/\,45 & 51\,/\,41\\
+International & 59\,/\,39 & 75\,/\,57 & 76\,/\,69\\
+Pop           & 18\,/\,26 & 19\,/\,44 & 26\,/\,51\\
+Rock          & 70\,/\,63 & 74\,/\,60 & 81\,/\,68\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{level3_gap.png}
+\caption{Left: validation minus test recall per genre, points; shaded genres (*) are dominated by one artist. Right: the gap on all genres and on the five non-dominated ones, with 95\% intervals from resampling artists (\texttt{results/level3\_gap.json}).}
+\label{fig:gap}
+\end{figure*}
+
+\begin{table}[!t]
+\caption{Level 2 test confusion matrix, clips (mean of 3 seeds, rounded). Rows: true genre; columns: predicted.}
+\label{tab:confusion}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+& Ele & Exp & Fol & Hip & Ins & Int & Pop & Roc\\
+\midrule
+Electronic    & \textbf{81} & 5 & 4 & 2 & 6 & 1 & 0 & 0\\
+Experimental  & 7 & \textbf{50} & 10 & 1 & 18 & 3 & 9 & 2\\
+Folk          & 0 & 25 & \textbf{45} & 0 & 4 & 3 & 19 & 4\\
+Hip-Hop       & 4 & 5 & 0 & \textbf{87} & 1 & 2 & 1 & 0\\
+Instrumental  & 5 & 11 & 29 & 1 & \textbf{41} & 1 & 6 & 6\\
+International & 6 & 0 & 16 & 5 & 1 & \textbf{69} & 2 & 1\\
+Pop           & 12 & 4 & 7 & 9 & 3 & 5 & \textbf{51} & 8\\
+Rock          & 2 & 7 & 5 & 0 & 1 & 3 & 14 & \textbf{68}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Validation minus test accuracy, points, for the same predictions counted four ways (Levels 1--2: $\pm$ sd of the gap over seeds), and 95\% bootstrap intervals for the all-genre gap. Source: \texttt{results/level3\_gap.json}.}
+\label{tab:gap}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccc}
+\toprule
+& Level 0 & Level 1 & Level 2\\
+\midrule
+All 8 genres (usual)   & 8.6  & $8.5 \pm 1.6$  & $4.9 \pm 0.3$\\
+5 non-dominated genres & 6.6  & $5.9 \pm 1.7$  & $1.9 \pm 0.6$\\
+3 dominated genres     & 12.0 & $12.9 \pm 1.4$ & $10.0 \pm 1.5$\\
+Artist-weighted        & 1.7  & $-1.6 \pm 1.0$ & $-4.0 \pm 0.9$\\
+\midrule
+95\% CI, resample clips   & $[3.9, 13.3]$  & $[4.5, 12.8]$  & $[1.0, 9.0]$\\
+95\% CI, resample artists & $[-2.4, 19.8]$ & $[-3.2, 19.1]$ & $[-6.1, 15.8]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Level 3: Where Does the Validation--Test Gap Come From?}
+\textbf{Question.} All three models score lower on test than on validation, by 8.6, 8.5 and 4.9 points (Table~\ref{tab:main}). Validation and test are drawn the same way, so before trusting the test number I want to know where this gap comes from. My hypothesis is that it comes from genres dominated by one artist: a genre with 91 clips by one artist is in effect scored on that artist, and a model that does not ``get'' the artist fails most of the genre.
+
+\textbf{Setup.} I fixed the rule from the metadata alone, before looking at any gap: a genre is \emph{dominated} if one artist has at least half of its clips in validation or in test. This selects Folk (91\% of test clips by Big Blood), Hip-Hop (55\% of validation, 68\% of test) and Instrumental (50\% of test, exactly at the threshold). Using the saved predictions of every level and seed (\texttt{level3\_gap.py}; for Levels 1--2 a clip counts as the fraction of seeds that got it right), I measure the gap four ways that keep the predictions fixed and change only which clips count: (1) all eight genres, the usual accuracy; (2) only the five genres that are not dominated; (3) only the three dominated genres; and (4) artist-weighted accuracy, where every artist counts once inside its genre and the eight genres are averaged. If dominated genres cause the gap, it should be large in (3) and small in (2) and (4). Clips by one artist are not independent, so I also compute 95\% bootstrap intervals for the gap that resample whole artists within each genre and split, and, for comparison, single clips.
+
+\textbf{Results.} Table~\ref{tab:gap} and Fig.~\ref{fig:gap} give three findings.
+
+\emph{Dominated genres carry a larger gap, but do not explain all of it.} On the three dominated genres the gap is 10.0--12.9 points; on the other five it falls to 6.6, 5.9 and 1.9. Leaving them out removes about a quarter of the gap for Level 0, a third for Level 1 and almost two thirds for Level 2. Domination does not push in one direction: Folk drops by 39--61 points from validation to test for every model, while Hip-Hop, dominated in both splits, gets easier on test (by 9--20 points). Among the non-dominated genres, Experimental still loses 13--27 points.
+
+\emph{Counted per artist, the gap disappears.} With every artist counted once, the gap is 1.7, $-1.6$ and $-4.0$ points: the CNN and AST do slightly better on test than on validation. The change comes mostly from validation. Artist weighting lowers validation accuracy by 6.4--7.7 points (Level 2: 66.3 to 58.7\%) but changes test accuracy by only 0.5--2.6 points. The artists with many validation clips happened to be easy for the models, which made validation look better, while the large test artists, Big Blood above all, are not easy.
+
+\emph{The gap is within chance once artists are resampled.} Resampling single clips, the 95\% interval of the gap excludes zero for every level, which would suggest a real drop. Resampling artists, the honest unit here, the intervals widen to about 22 points and include zero for all three models. With only 9--45 artists per genre in each split, the choice of artists alone can move accuracy by several points.
+
+\textbf{Answer.} Only part of the validation--test gap comes from the three genres dominated by one artist: leaving them out shrinks it from 8.6, 8.5 and 4.9 to 6.6, 5.9 and 1.9 points. Most of the rest is artist sampling. When every artist counts once, the gap vanishes, and it is not distinguishable from zero once clips by the same artist are treated as dependent. The results give no evidence that the models generalize worse to the test set; rather, validation happened to contain large, easy artists.
+
+\textbf{Limits.} The rule's threshold matters: Instrumental is exactly at 50\%, and a 51\% rule would drop it. Artist weighting answers a different question from the usual accuracy, since an artist with one clip counts as much as Big Blood with 91. The analysis uses one fixed split and existing predictions; it cannot say whether more artists per genre in training would raise test accuracy.
+
+\section{Discussion and Conclusion}
+\textbf{What worked.} Learning from the spectrogram instead of whole-clip statistics raised test accuracy by 12.8 points, and fine-tuning a pretrained transformer added another 7.0 points with lower seed variance and a smaller validation--test gap. Simple choices mattered: random crops as augmentation, averaging three crops at evaluation, normalizing with training statistics only, and keeping the best validation epoch.
+
+\textbf{What did not, and what limits the conclusions.} Fine-tuning AST overfits after two epochs. My schedule comparison changed two things at once (schedule and number of epochs) with one seed each, so I cannot say which caused the 2.8-point gain. I did not separate pretraining from AST's input features and architecture. All results come from one fixed split with 100 clips per genre, so a single genre's recall can move by several points by chance. Labels are the artists' own top-level tags, some clips do not sound like their label, and validation and test genres are often dominated by one or two artists, which makes their scores partly a measure of those artists.
+
+\textbf{Next steps.} Train AST from scratch, or give the CNN AST's features, to separate pretraining from architecture; repeat the schedule comparison with three seeds; and build an alternative split with many artists per genre in validation and test, which Level 3 suggests would make validation and test agree. My advice to anyone starting this task: count the artists in each split before you trust a test score. Here one artist made 91 of 100 test Folk clips, and a better model shrank the gap but did not close it.
+
+\begin{thebibliography}{10}
+\bibitem{fma} M. Defferrard, K. Benzi, P. Vandergheynst, and X. Bresson, ``FMA: A dataset for music analysis,'' in \emph{Proc. ISMIR}, 2017.
+\bibitem{flexer} A. Flexer, ``A closer look on artist filters for musical genre classification,'' in \emph{Proc. ISMIR}, 2007.
+\bibitem{choi} K. Choi, G. Fazekas, and M. Sandler, ``Automatic tagging using deep convolutional neural networks,'' in \emph{Proc. ISMIR}, 2016.
+\bibitem{ast} Y. Gong, Y.-A. Chung, and J. Glass, ``AST: Audio spectrogram transformer,'' in \emph{Proc. Interspeech}, 2021.
+\bibitem{audioset} J. F. Gemmeke \emph{et al.}, ``Audio Set: An ontology and human-labeled dataset for audio events,'' in \emph{Proc. ICASSP}, 2017.
+\bibitem{vit} A. Dosovitskiy \emph{et al.}, ``An image is worth 16x16 words: Transformers for image recognition at scale,'' in \emph{Proc. ICLR}, 2021.
+\bibitem{adamw} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \emph{Proc. ICLR}, 2019.
+\bibitem{sgdr} I. Loshchilov and F. Hutter, ``SGDR: Stochastic gradient descent with warm restarts,'' in \emph{Proc. ICLR}, 2017.
+\bibitem{rood} T. Rood, J. Vos, and A. Ionescu, ``Comparative analysis of the novel Audio Spectrogram Transformer (AST) for FMA genre classification,'' online: \url{https://hackmd.io/@jimvos/rJltGnVvh}, accessed Dec. 2026.
+\bibitem{abhik} abhikvarma, ``music-genre-classification-using-CNN,'' GitHub repository, online: \url{https://github.com/abhikvarma/music-genre-classification-using-CNN}, accessed Dec. 2026.
+\end{thebibliography}
+
+\section*{AI Tool Use}
+I used Claude (Anthropic) in two ways: in a chat conversation, and as a coding agent in VS Code.
+
+\emph{In the chat,} Claude helped me choose FMA-small over GTZAN, wrote the first versions of \texttt{level0\_fma.py} and \texttt{level1\_cache\_mels.py} and an earlier version of the Level 3 script, explained concepts I asked about (spectrograms, epochs, convolution, AST, macro-F1, learning-rate schedules), and drafted README sections.
+
+\emph{As a coding agent,} Claude wrote \texttt{level1\_cnn.py}, \texttt{level1\_figure.py}, \texttt{level1\_summary.py}, \texttt{level1\_per\_genre.py}, \texttt{level2\_cache\_fbank.py}, \texttt{level2\_ast.py}, \texttt{level3\_artists.py} and the final \texttt{level3\_gap.py}, adapted the caching script for Level 1, wrote the README ``How to reproduce'' section and first drafts of the abstract and introduction, and checked the numbers in this report against the results files.
+
+\emph{What I checked myself.} I ran the scripts on my laptop (Levels 0 and 3) and on Colab (caching, Levels 1--2); I compared every number in this report with the file in \texttt{results/} it comes from; and I read the Level 1 and Level 2 code and can explain each choice. Choices I made after discussing them with the tools include keeping the official artist-separated split, revising the Level 3 question after reading the artist counts, and wording the claims about pretraining and beats as hypotheses rather than findings.
+
+\end{document}
