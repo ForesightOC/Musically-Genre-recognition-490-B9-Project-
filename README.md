@@ -6,7 +6,7 @@ CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
 **AI tool use for the progress report:** Claude Code (Claude Opus 5.5) wrote `level1_cnn.py`, `level1_figure.py`, `level1_summary.py`, `level1_per_genre.py` and `level3_artists.py`, adapted `level1_cache_mels.py` from a script I supplied, added the Level 1 row to the results table, corrected two facts in sections 3 and 4 (the corrupted-audio check and librosa instead of torchaudio), and checked the numbers in section 7 against the files in `results/`. I ran the caching and all training runs on Colab, chose the settings on validation, and wrote section 7.
 
-**AI tool use for Level 2, Level 3 and the final report:** Claude Code (Claude Opus 5.5) wrote `level2_cache_fbank.py`, `level2_ast.py` and `level3_gap.py`, made `level0_fma.py` also save per-track predictions (re-running it gave the same numbers), ran `level3_gap.py`, wrote the "How to reproduce" section, and checked the report's numbers against `results/`. I ran the caching and the Level 2 runs on Colab, and wrote the Level 3 answer and the discussion in the report.
+**AI tool use for Level 2, Level 3:** Claude Code (Claude Opus 5.5) wrote `level2_cache_fbank.py`, `level2_ast.py` and `level3_gap.py`, made `level0_fma.py` also save per-track predictions (re-running it gave the same numbers), ran `level3_gap.py`, wrote the "How to reproduce" section, and checked the report's numbers against `results/`. I ran the caching and the Level 2 runs on Colab, and wrote the Level 3 answer and the discussion in the report.
 
 ## 1. Task
 
