@@ -6,6 +6,8 @@ CSCI 490-B9 Deep Learning, NIU, Fall 2026
 
 **AI tool use for the progress report:** Claude Code (Claude Opus 5.5) wrote `level1_cnn.py`, `level1_figure.py`, `level1_summary.py`, `level1_per_genre.py` and `level3_artists.py`, adapted `level1_cache_mels.py` from a script I supplied, added the Level 1 row to the results table, corrected two facts in sections 3 and 4 (the corrupted-audio check and librosa instead of torchaudio), and checked the numbers in section 7 against the files in `results/`. I ran the caching and all training runs on Colab, chose the settings on validation, and wrote section 7.
 
+**AI tool use for Level 2, Level 3 and the final report:** Claude Code (Claude Opus 5.5) wrote `level2_cache_fbank.py`, `level2_ast.py` and `level3_gap.py`, made `level0_fma.py` also save per-track predictions (re-running it gave the same numbers), ran `level3_gap.py`, wrote the "How to reproduce" section, drafted the abstract and introduction of the report, rebuilt the report's LaTeX source in `report/`, and checked the report's numbers against `results/`. I ran the caching and the Level 2 runs on Colab, and wrote the Level 3 answer and the discussion in the report.
+
 ## 1. Task
 
 The input is a 30-second music clip, and the output is one of 8 top-level genres: Electronic, Experimental, Folk, Hip-Hop, Instrumental, International, Pop or Rock. The Level 0 baseline does not read the audio directly: its input is the 140 MFCC summary statistics that FMA provides for each track.
@@ -120,6 +122,8 @@ Levels 1–2: mean ± sample standard deviation over seeds 0, 1, 2. Settings cho
 | 0 | Logistic regression on MFCC statistics (1 run) | 50.3 | 49.1 | 41.6 | 41.1 | `results/level0_fma_{val,test}.json` |
 | 1 | CNN on log-mel spectrograms, cosine schedule | 63.0 ± 1.1 | 62.0 ± 0.9 | 54.5 ± 2.4 | 54.6 ± 2.2 | `results/level1_cnn_summary.json` |
 | 2 | AST, fine-tuned | 66.3 ± 0.8 | 65.7 ± 0.9 | 61.4 ± 0.5 | 61.4 ± 0.7 | `results/level2_ast_summary.json` |
+
+Level 3 (where the validation–test gap comes from) is in section VI of [report.pdf](report.pdf); its numbers are in `results/level3_gap.json` and `results/level3_artists.json`, and its figure is `figures/level3_gap.png`.
 
 ## How to reproduce
 
